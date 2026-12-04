@@ -1,26 +1,160 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Crisp Dribbble ElderNet Sky-Blue + Mint-Teal + Airy White Palette */
+  --bg-canvas: #F4FAFE;
+  --bg-surface: #FFFFFF;
+  --bg-peach: #E8F5FE;
+  --bg-peach-soft: #F0F9FF;
+  --bg-sage-soft: #E4F8F2;
+  --bg-rose-soft: #FDEEEF;
+  --bg-sky-soft: #E5F2FE;
+  --bg-lavender-soft: #EEF2FF;
+  --bg-amber-soft: #FEF6E4;
+
+  --ink-primary: #182635;
+  --ink-secondary: #485B6E;
+  --ink-muted: #6C7E90;
+
+  --brand-primary: #4A9AEF;
+  --brand-primary-hover: #3686DC;
+  --brand-mint: #46CBB0;
+  --brand-accent: #4A9AEF;
+  --danger: #D93B3B;
+  --danger-soft: #FEECEC;
+
+  --border-soft: #DCEAF6;
+  --border-card: #E5F0FA;
+  --shadow-card: 0 8px 24px rgba(56, 128, 198, 0.08);
+  --shadow-float: 0 14px 36px rgba(45, 118, 186, 0.16);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-peach: var(--bg-peach);
+  --color-peach-soft: var(--bg-peach-soft);
+  --color-sage-soft: var(--bg-sage-soft);
+  --color-rose-soft: var(--bg-rose-soft);
+  --color-sky-soft: var(--bg-sky-soft);
+  --color-lavender-soft: var(--bg-lavender-soft);
+  --color-amber-soft: var(--bg-amber-soft);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-primary-hover);
+  --color-mint: var(--brand-mint);
+  --color-accent: var(--brand-accent);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --color-border-soft: var(--border-soft);
+  --color-border-card: var(--border-card);
+
+  --font-sans: var(--font-jakarta), var(--font-bengali), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-jakarta), var(--font-bengali), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Senior-friendly large default text */
+html {
+  font-size: 17.5px;
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 18px;
   }
 }
 
+html.a11y-large-text {
+  font-size: 20px;
+}
+
+html.a11y-high-contrast {
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-peach: #DCEFFE;
+  --bg-peach-soft: #E9F5FF;
+  --ink-primary: #0B1520;
+  --ink-secondary: #1E3246;
+  --ink-muted: #344C63;
+  --brand-primary: #1F6CC7;
+  --brand-primary-hover: #1553A0;
+  --border-soft: #8EB8E0;
+  --border-card: #8EB8E0;
+}
+
+html.a11y-reduced-motion *,
+html.a11y-reduced-motion *::before,
+html.a11y-reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(114, 232, 206, 0.28) 0%, transparent 42%),
+    radial-gradient(circle at 100% 100%, rgba(124, 189, 250, 0.24) 0%, transparent 45%),
+    #F7FBFF;
+  background-attachment: fixed;
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid var(--brand-primary);
+  outline-offset: 2px;
+  border-radius: 1rem;
+}
+
+/* Signature airy white cards matching Dribbble reference */
+.shongi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-card);
+}
+
+/* Signature soft sky-to-mint highlight card */
+.shongi-peach-card {
+  background: linear-gradient(135deg, #EDF7FF 0%, #E7FBF5 100%);
+  border: 1px solid #D4ECFA;
+  box-shadow: var(--shadow-card);
+}
+
+/* Signature Dribbble sky-blue to mint-teal gradient button/bar */
+.elder-gradient {
+  background: linear-gradient(90deg, #4D9CF0 0%, #44CBB1 100%);
+}
+
+.elder-gradient-hover:hover {
+  filter: brightness(0.96);
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C7DFF2;
+  border-radius: 9999px;
 }

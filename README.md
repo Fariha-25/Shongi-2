@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shongi Web — Next.js Senior Care PWA
 
-## Getting Started
+A warm, accessible **Progressive Web App (PWA)** built from scratch with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4**. Designed for older adults and their families, with a calm, spacious dashboard on tablets/desktops and a clean mobile experience.
 
-First, run the development server:
+## Highlights
+- **Senior-Friendly Visual Design**: Warm cream (`#FAF6F0`), soft peach (`#FCECE0`), and deep forest sage (`#385A47`) palette paired with editorial serif headings (`Fraunces`) and clear humanist sans-serif (`Plus Jakarta Sans` + `Noto Sans Bengali`).
+- **Responsive Experience**:
+  - **Mobile (`< 768px`)**: 5-tab bottom navigation (`Home`, `Health`, `Connect`, `Services`, `Profile`), large `48px+` tap targets, and clean single-column cards.
+  - **Tablet & Desktop (`>= 768px`)**: Calm sidebar dashboard with quick comfort controls (`A+`, `EN/বাংলা`, Emergency SOS, AI Companion) and multi-column bento cards.
+- **Progressive Web App (PWA)**:
+  - Web App Manifest (`src/app/manifest.ts`) with app icons (`192x192`, `512x512`, maskable, Apple touch icon) and quick shortcuts.
+  - Service Worker (`public/sw.js`) for offline shell caching and instant installability.
+- **Accessibility & Bilingual Support**:
+  - Instant **English / বাংলা** switching.
+  - Persistent **Larger Text**, **Higher Contrast**, and **Less Motion** comfort modes.
+  - Web Speech API **"Read my day aloud"** and AI Companion voice playback.
+- **Dummy Data + Local Persistence**:
+  - All state (`src/lib/store.tsx` + `src/lib/mock-data.ts`) persists in `localStorage` so you can interact with medications, weekly adherence, wellness score, water/steps, contacts, calls, messages, community groups, food diary, memory pairs, and AI companion immediately — cleanly structured to swap in a real backend API later.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Routes
+- `/` — Home Dashboard (Greeting, Daily Wellness Check-in, 3×2 Quick Actions, Upcoming, Read Aloud)
+- `/welcome` — Onboarding / Welcome Screen + Feature Pillars
+- `/health` — Health Overview (Wellness Score Ring, Steps/Heart Rate/Sleep/Water), Insights, Medications, Weekly Adherence, Today's Tip
+- `/connect` — Family & Friends circles, Upcoming Call, Community Groups, Interactive Messages
+- `/services` — AI Companion, Memory Pairs Game, Food Diary (with Shwapno 16469 hotline), Pharmacy Handoff (Arogga / Lazz Pharma), Prescription Scan Preview, Resources
+- `/profile` — Account, Reading & Comfort Accessibility, Language, PWA Install, Emergency Contact
+
+## Run Locally
+```powershell
+cd C:\Users\HP\Desktop\shongi-web
+npm.cmd run dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) (or `/welcome` to preview the onboarding screen).
