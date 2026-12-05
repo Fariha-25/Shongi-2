@@ -9,7 +9,6 @@ import {
   Phone,
   Plus,
   RefreshCw,
-  Send,
   ShieldAlert,
   ShoppingBasket,
   Trash2,
@@ -57,7 +56,6 @@ export function ShongiBazarView() {
     swapBazarItemToHealthy,
     toggleMonthlyEssential,
     addMonthlyBundleToCart,
-    submitFamilyBazarOrder,
     notify,
   } = useShongi();
 
@@ -178,19 +176,10 @@ export function ShongiBazarView() {
     setManualInput("");
   }
 
-  function handleShareListWithFamily() {
-    const order = submitFamilyBazarOrder();
-    if (order) {
-      speakText(
-        `Chomotkar! Apnar ${order.items.length} ti item-er bazar list poribarer kache pathano hoyeche.`
-      );
-    }
-  }
-
   const tabs: { id: BazarTab; label: string; Icon: React.ElementType }[] = [
     {
       id: "voice",
-      label: isBn ? "ভয়েস তালিকা" : "Voice List",
+      label: isBn ? "তালিকা" : "List",
       Icon: ShoppingBasket,
     },
     { id: "monthly", label: isBn ? "মাসিক" : "Monthly", Icon: RefreshCw },
@@ -385,17 +374,6 @@ export function ShongiBazarView() {
                     )}
                   </article>
                 ))}
-
-                <button
-                  type="button"
-                  onClick={handleShareListWithFamily}
-                  className="w-full min-h-15 rounded-full elder-gradient elder-gradient-hover text-white font-extrabold text-base sm:text-lg px-5 py-3 flex items-center justify-center gap-2.5 text-center leading-snug shadow-md cursor-pointer"
-                >
-                  <Send className="h-5 w-5 shrink-0" />
-                  <span>
-                    {isBn ? "পরিবারকে তালিকা পাঠান" : "Share List with Family"}
-                  </span>
-                </button>
               </div>
             )}
           </section>

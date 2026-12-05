@@ -181,31 +181,43 @@ export function CompanionPanel() {
   const chips = isBnVoice ? CHIPS_BN : CHIPS_EN;
 
   return (
-    <section className="max-w-2xl mx-auto shongi-card rounded-[1.75rem] sm:rounded-[2.25rem] p-4 sm:p-6 lg:p-7 flex flex-col gap-4 sm:gap-5">
-      {/* Compact Header — Avatar + Title + Language & Reset */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <BrandLogo className="h-11 w-11 sm:h-12 sm:w-12 shrink-0" />
+    <section className="flex-1 min-h-0 w-full max-w-4xl mx-auto shongi-card rounded-[1.5rem] sm:rounded-[2rem] flex flex-col overflow-hidden">
+      {/* Fixed Top Header — Avatar + Title + Language & Reset */}
+      <div className="shrink-0 flex items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-6 lg:px-7 py-2 sm:py-3.5 border-b border-border-soft/80 bg-surface">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <BrandLogo className="h-9 w-9 sm:h-11 sm:w-11 shrink-0" />
           <div className="min-w-0">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-ink leading-tight truncate">
+            <h2 className="text-lg sm:text-2xl font-extrabold text-ink leading-tight truncate">
               {isBnVoice ? "কথা" : "Talk"}
             </h2>
-            <p className="text-sm font-semibold text-ink-secondary truncate">
+            <p className="hidden min-[360px]:block text-xs sm:text-sm font-semibold text-ink-secondary truncate">
               {isBnVoice ? "সঙ্গীর সাথে কথা বলুন" : "Talk with Shongi"}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={() =>
               setVoiceLang((v) => (v === "bn-BD" ? "en-US" : "bn-BD"))
             }
-            className="min-h-12 px-3.5 rounded-full bg-canvas border border-border-soft text-sm font-bold text-ink inline-flex items-center gap-1.5 hover:bg-sky-soft cursor-pointer"
+            aria-label={
+              isBnVoice
+                ? "Switch voice language to English"
+                : "কথার ভাষা বাংলায় পরিবর্তন করুন"
+            }
+            className="min-h-[48px] px-2.5 min-[360px]:px-3.5 rounded-full bg-canvas border border-border-soft text-xs min-[360px]:text-sm font-bold text-ink inline-flex items-center gap-1.5 hover:bg-sky-soft transition-colors cursor-pointer"
           >
             <Languages className="h-4 w-4 text-brand-ink shrink-0" />
-            <span>{isBnVoice ? "বাংলা" : "English"}</span>
+            {isBnVoice ? (
+              <span>বাংলা</span>
+            ) : (
+              <>
+                <span className="min-[380px]:hidden">EN</span>
+                <span className="hidden min-[380px]:inline">English</span>
+              </>
+            )}
           </button>
 
           <button
@@ -215,24 +227,24 @@ export function CompanionPanel() {
               clearCompanionChat();
             }}
             aria-label="Reset chat"
-            className="min-h-12 min-w-12 rounded-full bg-canvas border border-border-soft text-ink flex items-center justify-center hover:bg-sky-soft cursor-pointer"
+            className="min-h-[48px] min-w-[48px] rounded-full bg-canvas border border-border-soft text-ink flex items-center justify-center hover:bg-sky-soft transition-colors cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" />
           </button>
         </div>
       </div>
 
-      {/* Clean Chat Bubbles — Zero Clutter */}
+      {/* Flexible Middle Message Thread (Scrolls internally only when long) */}
       <div
         ref={logRef}
         role="log"
         aria-label="Conversation"
-        className="space-y-3 max-h-[40dvh] min-h-[160px] sm:max-h-80 overflow-y-auto overscroll-contain pr-1"
+        className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-3.5 sm:px-6 lg:px-7 py-3 sm:py-5 space-y-3"
       >
         {state.companionMessages.map((msg) => (
           <div
             key={msg.id}
-            className={`max-w-[88%] rounded-[1.5rem] px-4 py-3 text-base sm:text-lg leading-relaxed break-words ${
+            className={`max-w-[88%] sm:max-w-[78%] rounded-[1.5rem] px-4 py-3 text-base sm:text-lg leading-relaxed break-words ${
               msg.role === "user"
                 ? "ml-auto elder-gradient text-white font-semibold"
                 : "bg-canvas border border-border-soft text-ink"
@@ -244,7 +256,7 @@ export function CompanionPanel() {
                 type="button"
                 onClick={() => speakText(msg.content)}
                 aria-label={isBnVoice ? "উত্তর শুনুন" : "Listen to reply"}
-                className="mt-2 min-h-12 px-3.5 rounded-full bg-sky-soft hover:bg-peach text-sm font-bold text-brand-ink inline-flex items-center gap-1.5 cursor-pointer"
+                className="mt-2 min-h-[48px] px-3.5 rounded-full bg-sky-soft hover:bg-peach text-sm font-bold text-brand-ink inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <Volume2 className="h-4 w-4 shrink-0" />
                 <span>{isBnVoice ? "শুনুন" : "Listen"}</span>
@@ -261,95 +273,115 @@ export function CompanionPanel() {
         )}
       </div>
 
-      {/* 3 Minimal Chips */}
-      <div className="flex flex-wrap justify-center gap-2">
-        {chips.map((text) => (
-          <button
-            key={text}
-            type="button"
-            disabled={companionLoading}
-            onClick={() => void handleSubmitMessage(text)}
-            className="min-h-12 px-4 rounded-full bg-sky-soft text-brand-ink text-sm sm:text-base font-bold hover:brightness-95 cursor-pointer"
-          >
-            {text}
-          </button>
-        ))}
-      </div>
-
-      {/* Giant Central Sky-to-Mint Mic Button */}
-      <div className="flex flex-col items-center gap-2.5 py-1">
-        <div className="relative flex items-center justify-center">
-          {listening && (
-            <span className="absolute h-28 w-28 rounded-full bg-brand/25 animate-ping" />
-          )}
-          <button
-            type="button"
-            onClick={
-              listening
-                ? () => recognitionRef.current?.stop()
-                : startListening
-            }
-            disabled={companionLoading}
-            aria-label="Tap to talk"
-            className={`relative z-10 h-22 w-22 rounded-full flex items-center justify-center text-white shadow-[0_12px_28px_rgba(74,154,239,0.4)] transition-transform active:scale-95 cursor-pointer ${
-              listening ? "bg-[#D93B3B] scale-105" : "elder-gradient"
-            }`}
-          >
-            {listening ? (
-              <MicOff className="h-9 w-9" />
-            ) : (
-              <Mic className="h-9 w-9" />
-            )}
-          </button>
+      {/* Fixed Bottom Dock: Quick Chips + Mic Controls + Pinned Chatbox */}
+      <div className="shrink-0 mt-auto border-t border-border-soft/80 bg-gradient-to-b from-surface to-canvas/60 px-3.5 sm:px-6 lg:px-7 pt-2 sm:pt-3.5 pb-2.5 sm:pb-4 lg:pb-5 flex flex-col gap-1.5 sm:gap-3">
+        {/* Row A: Quick Suggestion Chips */}
+        <div className="flex flex-nowrap sm:flex-wrap sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {chips.map((text) => (
+            <button
+              key={text}
+              type="button"
+              disabled={companionLoading}
+              onClick={() => void handleSubmitMessage(text)}
+              className="shrink-0 whitespace-nowrap min-h-[48px] px-3 sm:px-4 rounded-full bg-sky-soft border border-border-soft/70 text-brand-ink text-xs min-[360px]:text-sm sm:text-base font-bold hover:brightness-95 transition cursor-pointer"
+            >
+              {text}
+            </button>
+          ))}
         </div>
 
-        <p className="text-base font-bold text-brand-ink text-center" role="status">
-          {listening
-            ? "শুনছি..."
-            : speaking
-              ? "বলছি..."
-              : isBnVoice
-                ? "চেপে বলুন · Tap to talk"
-                : "Tap to talk"}
-        </p>
+        {/* Row B: Compact Inline Voice Mic Bar */}
+        <div className="flex flex-col items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 py-0.5">
+            <div className="relative flex items-center justify-center">
+              {listening && (
+                <span className="absolute h-16 w-16 sm:h-19 sm:w-19 rounded-full bg-brand/25 animate-ping" />
+              )}
+              <button
+                type="button"
+                onClick={
+                  listening
+                    ? () => recognitionRef.current?.stop()
+                    : startListening
+                }
+                disabled={companionLoading}
+                aria-label="Tap to talk"
+                className={`relative z-10 h-12 w-12 sm:h-14 sm:w-14 min-h-[48px] min-w-[48px] rounded-full flex items-center justify-center text-white shadow-[0_8px_20px_rgba(74,154,239,0.38)] transition-transform active:scale-95 cursor-pointer ${
+                  listening ? "bg-[#D93B3B] scale-105" : "elder-gradient"
+                }`}
+              >
+                {listening ? (
+                  <MicOff className="h-5 w-5 sm:h-6 sm:w-6" />
+                ) : (
+                  <Mic className="h-5 w-5 sm:h-6 sm:w-6" />
+                )}
+              </button>
+            </div>
 
-        {liveTranscript && (
-          <p className="rounded-2xl bg-sky-soft px-4 py-1.5 text-sm font-semibold text-ink text-center break-words max-w-full">
-            “{liveTranscript}”
-          </p>
-        )}
+            <p
+              className="text-sm sm:text-base font-bold text-brand-ink"
+              role="status"
+            >
+              {listening ? (
+                "শুনছি..."
+              ) : speaking ? (
+                "বলছি..."
+              ) : isBnVoice ? (
+                <>
+                  <span className="min-[360px]:hidden">চেপে বলুন</span>
+                  <span className="hidden min-[360px]:inline">
+                    চেপে বলুন · Tap to talk
+                  </span>
+                </>
+              ) : (
+                "Tap to talk"
+              )}
+            </p>
 
-        {speaking && (
-          <button
-            type="button"
-            onClick={stopSpeaking}
-            className="min-h-12 px-5 rounded-full bg-[#D93B3B] text-white text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <Square className="h-3.5 w-3.5 fill-current" />
-            <span>{isBnVoice ? "থামান" : "Stop"}</span>
-          </button>
-        )}
-      </div>
+            {speaking && (
+              <button
+                type="button"
+                onClick={stopSpeaking}
+                className="min-h-[48px] px-4 rounded-full bg-[#D93B3B] text-white text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Square className="h-3.5 w-3.5 fill-current" />
+                <span>{isBnVoice ? "থামান" : "Stop"}</span>
+              </button>
+            )}
+          </div>
 
-      {/* 1 Simple Input Row */}
-      <form onSubmit={handleFormSend} className="flex items-center gap-2">
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          disabled={companionLoading}
-          placeholder={isBnVoice ? "অথবা এখানে লিখুন" : "Or type your message"}
-          className="flex-1 min-w-0 min-h-12 sm:min-h-13 rounded-full bg-canvas border border-border-soft px-4 sm:px-5 text-base text-ink"
-        />
-        <button
-          type="submit"
-          disabled={companionLoading || !input.trim()}
-          aria-label="Send"
-          className="min-h-12 sm:min-h-13 px-4 sm:px-5 rounded-full elder-gradient text-white font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 shrink-0"
+          {liveTranscript && (
+            <p className="rounded-2xl bg-sky-soft px-3.5 py-1 text-xs sm:text-sm font-semibold text-ink text-center break-words max-w-full line-clamp-2">
+              “{liveTranscript}”
+            </p>
+          )}
+        </div>
+
+        {/* Row C: Pinned Bottom Chatbox */}
+        <form
+          onSubmit={handleFormSend}
+          className="flex items-center gap-2 sm:gap-2.5 pt-2 sm:pt-2.5 border-t border-border-soft/60"
         >
-          <Send className="h-5 w-5 shrink-0" />
-          <span>{isBnVoice ? "পাঠান" : "Send"}</span>
-        </button>
-      </form>
+          <input
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            disabled={companionLoading}
+            placeholder={isBnVoice ? "অথবা এখানে লিখুন" : "Or type your message"}
+            className="flex-1 min-w-0 min-h-[48px] sm:min-h-[52px] rounded-full bg-canvas border border-border-soft px-4 sm:px-5 py-2 text-base text-ink placeholder:text-ink-muted"
+          />
+          <button
+            type="submit"
+            disabled={companionLoading || !input.trim()}
+            aria-label={isBnVoice ? "পাঠান" : "Send"}
+            className="min-h-[48px] min-w-[48px] sm:min-h-[52px] px-3.5 min-[360px]:px-4 sm:px-6 rounded-full elder-gradient text-white text-sm sm:text-base font-bold inline-flex items-center justify-center gap-1.5 shadow-xs hover:brightness-95 transition cursor-pointer disabled:opacity-50 shrink-0"
+          >
+            <Send className="h-5 w-5 shrink-0" />
+            <span className="hidden min-[360px]:inline">
+              {isBnVoice ? "পাঠান" : "Send"}
+            </span>
+          </button>
+        </form>
+      </div>
     </section>
   );
 }

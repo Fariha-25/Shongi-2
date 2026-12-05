@@ -4,14 +4,10 @@ import React, { useState } from "react";
 import Image from "next/image";
 import {
   AlertTriangle,
-  Check,
-  HeartHandshake,
-  MapPin,
   Phone,
   Plus,
   Send,
   ShoppingBasket,
-  Users,
   Video,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
@@ -19,7 +15,7 @@ import { Modal } from "@/components/ui/Modal";
 import { formatCallDateTime, safeTelHref } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { useShongi } from "@/lib/store";
-import type { CommunityItem, FamilyContact, FamilyMessage } from "@/lib/types";
+import type { FamilyContact, FamilyMessage } from "@/lib/types";
 
 export function ConnectView() {
   const {
@@ -27,7 +23,6 @@ export function ConnectView() {
     addContact,
     sendFamilyReply,
     markMessageRead,
-    toggleCommunityJoin,
     acknowledgeFamilyAlert,
     notify,
   } = useShongi();
@@ -40,9 +35,6 @@ export function ConnectView() {
   const [activeMessage, setActiveMessage] = useState<FamilyMessage | null>(
     null
   );
-  const [activeCommunity, setActiveCommunity] = useState<CommunityItem | null>(
-    null
-  );
   const [replyText, setReplyText] = useState("");
   const [cName, setCName] = useState("");
   const [cRelation, setCRelation] = useState("");
@@ -53,11 +45,6 @@ export function ConnectView() {
 
   const liveActiveMessage = activeMessage
     ? state.messages.find((m) => m.id === activeMessage.id) ?? activeMessage
-    : null;
-
-  const liveActiveCommunity = activeCommunity
-    ? state.community.find((c) => c.id === activeCommunity.id) ??
-      activeCommunity
     : null;
 
   function handleAddContact(e: React.FormEvent) {
@@ -80,33 +67,6 @@ export function ConnectView() {
     sendFamilyReply(liveActiveMessage.id, replyText);
     setReplyText("");
   }
-
-  const communityCards = [
-    {
-      item: state.community.find((c) => c.category === "events"),
-      title: dict.connect.localEvents.title,
-      desc: dict.connect.localEvents.desc,
-      bg: "bg-rose-soft",
-      iconColor: "text-[#C5635D]",
-      Icon: MapPin,
-    },
-    {
-      item: state.community.find((c) => c.category === "volunteer"),
-      title: dict.connect.volunteer.title,
-      desc: dict.connect.volunteer.desc,
-      bg: "bg-sage-soft",
-      iconColor: "text-brand",
-      Icon: HeartHandshake,
-    },
-    {
-      item: state.community.find((c) => c.category === "support"),
-      title: dict.connect.supportGroups.title,
-      desc: dict.connect.supportGroups.desc,
-      bg: "bg-amber-soft",
-      iconColor: "text-[#C58538]",
-      Icon: Users,
-    },
-  ];
 
   return (
     <AppShell>
@@ -173,7 +133,7 @@ export function ConnectView() {
           </section>
         )}
 
-        {/* Clean Reference Layout: Family, Upcoming Call, Community, Messages */}
+        {/* Clean Reference Layout: Family, Upcoming Call, Messages */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7">
           <div className="lg:col-span-7 space-y-6 sm:space-y-7">
             {/* Family & Friends Circles */}
@@ -262,45 +222,6 @@ export function ConnectView() {
                 </div>
               </section>
             )}
-
-            {/* Community 3-Card Row (Stacks horizontally on < 440px) */}
-            <section className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-bold text-ink">
-                {dict.connect.community}
-              </h2>
-
-              <div className="grid grid-cols-1 min-[440px]:grid-cols-3 gap-2.5 sm:gap-3">
-                {communityCards.map(
-                  ({ item, title, desc, bg, iconColor, Icon }) => (
-                    <button
-                      key={title}
-                      type="button"
-                      onClick={() => item && setActiveCommunity(item)}
-                      className={`${bg} rounded-2xl sm:rounded-3xl px-4 py-3.5 min-[440px]:p-4 border border-white/80 flex flex-row min-[440px]:flex-col items-center justify-start min-[440px]:justify-center text-left min-[440px]:text-center gap-3 min-[440px]:gap-2.5 min-h-18 min-[440px]:min-h-[136px] hover:shadow-md transition-all cursor-pointer relative`}
-                    >
-                      {item?.joined && (
-                        <span className="absolute top-2.5 right-2.5 h-6 w-6 rounded-full bg-brand text-white flex items-center justify-center">
-                          <Check className="h-3.5 w-3.5" />
-                        </span>
-                      )}
-                      <span
-                        className={`h-12 w-12 rounded-2xl bg-surface/90 flex items-center justify-center shrink-0 ${iconColor}`}
-                      >
-                        <Icon className="h-6 w-6" />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-base font-bold text-ink leading-tight break-words">
-                          {title}
-                        </p>
-                        <p className="min-[440px]:hidden text-xs text-ink-secondary mt-0.5 truncate">
-                          {desc}
-                        </p>
-                      </div>
-                    </button>
-                  )
-                )}
-              </div>
-            </section>
           </div>
 
           {/* Right Column: Messages */}
@@ -448,40 +369,6 @@ export function ConnectView() {
                 <span>{dict.connect.sendReply}</span>
               </button>
             </form>
-          </div>
-        )}
-      </Modal>
-
-      {/* Community Detail Modal */}
-      <Modal
-        open={Boolean(liveActiveCommunity)}
-        onClose={() => setActiveCommunity(null)}
-        title={liveActiveCommunity?.title ?? "Community"}
-      >
-        {liveActiveCommunity && (
-          <div className="space-y-4">
-            <p className="text-base text-ink-secondary leading-relaxed">
-              {liveActiveCommunity.subtitle}
-            </p>
-            <div className="rounded-2xl bg-canvas border border-border-soft p-4 space-y-2 text-base">
-              <p>
-                <strong>When:</strong> {liveActiveCommunity.schedule}
-              </p>
-              <p>
-                <strong>Where:</strong> {liveActiveCommunity.location}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => toggleCommunityJoin(liveActiveCommunity.id)}
-              className={`w-full min-h-14 rounded-2xl font-bold text-lg transition-colors cursor-pointer ${
-                liveActiveCommunity.joined
-                  ? "bg-sage-soft text-brand border border-brand/30"
-                  : "bg-brand text-white hover:bg-brand-hover"
-              }`}
-            >
-              {liveActiveCommunity.joined ? "Joined ✓" : "Join Group"}
-            </button>
           </div>
         )}
       </Modal>

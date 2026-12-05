@@ -2,6 +2,100 @@
 
 import React, { useId } from "react";
 
+export function GirlAvatarIcon({
+  className = "h-11 w-11",
+}: {
+  className?: string;
+}) {
+  const gradId = useId();
+  const clipId = useId();
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <defs>
+        <linearGradient
+          id={gradId}
+          x1="8"
+          y1="8"
+          x2="56"
+          y2="56"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop stopColor="#E1F2FE" />
+          <stop offset="1" stopColor="#D7F7EE" />
+        </linearGradient>
+        <clipPath id={clipId}>
+          <circle cx="32" cy="32" r="30" />
+        </clipPath>
+      </defs>
+      <circle cx="32" cy="32" r="30" fill={`url(#${gradId})`} />
+      <g clipPath={`url(#${clipId})`}>
+        {/* Back hair & top bun */}
+        <circle cx="32" cy="12" r="7.5" fill="#2A3442" />
+        <path
+          d="M17 31C17 20.5 23.5 14 32 14C40.5 14 47 20.5 47 31V42C47 44 45 45 43 45H21C19 45 17 44 17 42V31Z"
+          fill="#2A3442"
+        />
+        {/* Shoulders / soft sky-blue top */}
+        <path
+          d="M12 63C13.5 51.5 21.5 46 32 46C42.5 46 50.5 51.5 52 63H12Z"
+          fill="#4A9AEF"
+        />
+        <path
+          d="M25.5 46.8C27.4 50.2 29.6 51.8 32 51.8C34.4 51.8 36.6 50.2 38.5 46.8L35.5 45.6H28.5L25.5 46.8Z"
+          fill="#FFFFFF"
+        />
+        {/* Neck */}
+        <rect x="28" y="40" width="8" height="8" rx="4" fill="#E8B896" />
+        {/* Face */}
+        <ellipse cx="32" cy="31" rx="11.5" ry="12.5" fill="#F2C6A5" />
+        {/* Soft front hair waves */}
+        <path
+          d="M20.5 28.5C21.5 21 26.2 17.5 32 17.5C37.8 17.5 42.5 21 43.5 28.5C41 24.5 37.2 22.8 33.5 23C30 23.2 26.5 24.8 20.5 28.5Z"
+          fill="#2A3442"
+        />
+        {/* Warm rosy cheeks */}
+        <circle cx="24.8" cy="33.5" r="2.1" fill="#F29B9B" opacity="0.5" />
+        <circle cx="39.2" cy="33.5" r="2.1" fill="#F29B9B" opacity="0.5" />
+        {/* Gentle smiling eyes */}
+        <path
+          d="M25.5 30.2C26.3 29 27.9 29 28.7 30.2"
+          stroke="#2A3442"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M35.3 30.2C36.1 29 37.7 29 38.5 30.2"
+          stroke="#2A3442"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        {/* Warm smile */}
+        <path
+          d="M28.2 35.5C29.6 37.6 34.4 37.6 35.8 35.5"
+          stroke="#B35C4E"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        {/* Tiny mint hairclip accent */}
+        <circle cx="39.5" cy="21.5" r="2" fill="#46CBB0" />
+      </g>
+      <circle
+        cx="32"
+        cy="32"
+        r="29.2"
+        stroke="#FFFFFF"
+        strokeWidth="1.6"
+        opacity="0.9"
+      />
+    </svg>
+  );
+}
+
 export function BrandLogo({ className = "h-9 w-9" }: { className?: string }) {
   const gradId = useId();
   return (

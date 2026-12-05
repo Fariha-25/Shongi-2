@@ -4,24 +4,20 @@ import React, { useState } from "react";
 import {
   Bell,
   Check,
-  CheckCircle2,
   Phone,
   Pill,
   Plus,
   ScanEye,
-  ShieldAlert,
   Trash2,
 } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
 import { Modal } from "@/components/ui/Modal";
 import { AponKonthoPanel } from "@/features/parent/AponKonthoPanel";
-import { DailyVoiceCheckInPanel } from "@/features/parent/DailyVoiceCheckInPanel";
 import { OshudhChokhPanel } from "@/features/parent/OshudhChokhPanel";
-import { SosBroadcastModal } from "@/features/parent/SosBroadcastModal";
 import { formatTime12h } from "@/lib/format";
 import { useShongi } from "@/lib/store";
 
-type ParentTab = "medicines" | "scan" | "checkin";
+type ParentTab = "medicines" | "scan";
 
 export function ParentModeView() {
   const { state, toggleMedicationTaken, addMedication, deleteMedication } =
@@ -29,7 +25,6 @@ export function ParentModeView() {
   const isBn = state.profile.language === "bn";
 
   const [activeTab, setActiveTab] = useState<ParentTab>("medicines");
-  const [sosOpen, setSosOpen] = useState(false);
 
   // Add Medication modal (transferred from Food into Meds sector)
   const [addMedOpen, setAddMedOpen] = useState(false);
@@ -57,33 +52,23 @@ export function ParentModeView() {
   const tabs: { id: ParentTab; label: string; Icon: React.ElementType }[] = [
     { id: "medicines", label: isBn ? "ওষুধ" : "Medicines", Icon: Pill },
     { id: "scan", label: isBn ? "স্ক্যান" : "Scan Pill", Icon: ScanEye },
-    { id: "checkin", label: isBn ? "ভালো আছি" : "I'm Okay", Icon: CheckCircle2 },
   ];
 
   return (
     <AppShell>
       <div className="space-y-6">
-        {/* Clean Header + 1-Tap SOS */}
+        {/* Clean Header */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-[clamp(1.55rem,6vw,2.25rem)] font-extrabold text-ink leading-tight">
             {isBn ? "ওষুধ ও নিরাপত্তা" : "Meds & Safety"}
           </h1>
-
-          <button
-            type="button"
-            onClick={() => setSosOpen(true)}
-            className="min-h-12 sm:min-h-14 px-4 sm:px-6 rounded-full bg-[#D93B3B] hover:bg-[#B82C2C] text-white font-extrabold text-sm sm:text-base inline-flex items-center gap-2 shadow-md cursor-pointer shrink-0"
-          >
-            <ShieldAlert className="h-5 w-5 shrink-0" />
-            <span>{isBn ? "জরুরি SOS" : "Red SOS"}</span>
-          </button>
         </div>
 
         {/* 1-Task-at-a-Time Large Focus Switcher */}
         <div
           role="tablist"
           aria-label="Meds and safety tasks"
-          className="grid grid-cols-3 gap-2 sm:gap-3"
+          className="grid grid-cols-2 gap-3"
         >
           {tabs.map(({ id, label, Icon }) => {
             const active = activeTab === id;
@@ -94,14 +79,14 @@ export function ParentModeView() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setActiveTab(id)}
-                className={`min-h-16 sm:min-h-15 min-w-0 rounded-2xl sm:rounded-full px-1.5 sm:px-3 py-2 text-xs min-[400px]:text-sm sm:text-base lg:text-lg font-extrabold flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center leading-tight transition-all cursor-pointer ${
+                className={`min-h-14 rounded-full px-3 sm:px-4 py-2 text-sm sm:text-base lg:text-lg font-extrabold flex items-center justify-center gap-2 text-center leading-tight transition-all cursor-pointer ${
                   active
                     ? "elder-gradient text-white shadow-md"
                     : "bg-surface border border-border-soft text-ink hover:bg-sky-soft"
                 }`}
               >
                 <Icon className="h-5 w-5 shrink-0" />
-                <span className="break-words max-w-full">{label}</span>
+                <span className="truncate">{label}</span>
               </button>
             );
           })}
@@ -232,7 +217,6 @@ export function ParentModeView() {
         )}
 
         {activeTab === "scan" && <OshudhChokhPanel />}
-        {activeTab === "checkin" && <DailyVoiceCheckInPanel />}
       </div>
 
       {/* Add Medication Modal */}
@@ -290,8 +274,6 @@ export function ParentModeView() {
           </button>
         </form>
       </Modal>
-
-      <SosBroadcastModal open={sosOpen} onClose={() => setSosOpen(false)} />
     </AppShell>
   );
 }

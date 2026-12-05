@@ -32,6 +32,7 @@ interface AppShellProps {
   mobileTitle?: string;
   showMobileBack?: boolean;
   mobileRightAction?: React.ReactNode;
+  fixedViewport?: boolean;
 }
 
 const MORE_PATHS = ["/health", "/nutrition", "/connect", "/scan", "/profile"];
@@ -40,6 +41,7 @@ export function AppShell({
   children,
   showMobileBack = false,
   mobileRightAction,
+  fixedViewport = false,
 }: AppShellProps) {
   const pathname = usePathname();
   const router = useRouter();
@@ -146,7 +148,11 @@ export function AppShell({
   const isMoreRouteActive = MORE_PATHS.some((p) => pathname.startsWith(p));
 
   return (
-    <div className="min-h-dvh flex flex-col lg:flex-row text-ink">
+    <div
+      className={`${
+        fixedViewport ? "h-dvh overflow-hidden" : "min-h-dvh"
+      } flex flex-col lg:flex-row text-ink`}
+    >
       {/* WCAG Keyboard Skip Link */}
       <a
         href="#main-content"
@@ -158,7 +164,7 @@ export function AppShell({
       {/* Desktop Calm Luminous White Sidebar (>= 1024px) */}
       <aside
         aria-label="Primary navigation"
-        className="hidden lg:flex lg:flex-col lg:w-64 xl:w-72 shrink-0 bg-surface/95 backdrop-blur-md border-r border-border-soft px-5 py-7 sticky top-0 h-dvh justify-between"
+        className="hidden lg:flex lg:flex-col lg:w-64 xl:w-72 shrink-0 bg-surface/95 backdrop-blur-md border-r border-border-soft px-5 py-7 sticky top-0 h-dvh justify-between lg:overflow-y-auto"
       >
         <div className="space-y-7">
           <Link
@@ -236,9 +242,13 @@ export function AppShell({
       </aside>
 
       {/* Mobile & Tablet Content Column */}
-      <div className="flex-1 min-w-0 flex flex-col">
+      <div
+        className={`flex-1 min-w-0 flex flex-col ${
+          fixedViewport ? "min-h-0 overflow-hidden" : ""
+        }`}
+      >
         {/* Compact Sticky Mobile & Tablet Header (< 1024px) */}
-        <header className="lg:hidden sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-border-soft pt-safe">
+        <header className="lg:hidden shrink-0 sticky top-0 z-20 bg-surface/95 backdrop-blur-md border-b border-border-soft pt-safe">
           <div className="max-w-5xl mx-auto px-3 min-[360px]:px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
             <div className="flex items-center gap-1 min-w-0">
               {showMobileBack && pathname !== "/" && (
@@ -305,7 +315,11 @@ export function AppShell({
         {/* Main Content Area */}
         <main
           id="main-content"
-          className="flex-1 min-w-0 w-full max-w-5xl mx-auto px-3.5 min-[360px]:px-4 sm:px-6 lg:px-8 xl:px-9 pt-4 sm:pt-5 lg:pt-8 pb-main-safe lg:pb-14"
+          className={
+            fixedViewport
+              ? "flex-1 min-w-0 min-h-0 w-full max-w-5xl mx-auto px-3.5 min-[360px]:px-4 sm:px-6 lg:px-8 xl:px-9 pt-2 sm:pt-3.5 lg:pt-5 pb-[calc(5.25rem+env(safe-area-inset-bottom))] lg:pb-6 flex flex-col overflow-hidden"
+              : "flex-1 min-w-0 w-full max-w-5xl mx-auto px-3.5 min-[360px]:px-4 sm:px-6 lg:px-8 xl:px-9 pt-4 sm:pt-5 lg:pt-8 pb-main-safe lg:pb-14"
+          }
         >
           {children}
         </main>

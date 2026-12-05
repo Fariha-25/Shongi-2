@@ -46,9 +46,12 @@ export function AponKonthoPanel() {
 
   // Update snooze timer display every 15s on client
   useEffect(() => {
-    setNowTick(Date.now());
+    const init = setTimeout(() => setNowTick(Date.now()), 0);
     const id = setInterval(() => setNowTick(Date.now()), 15000);
-    return () => clearInterval(id);
+    return () => {
+      clearTimeout(init);
+      clearInterval(id);
+    };
   }, []);
 
   useEffect(() => {
@@ -243,14 +246,14 @@ export function AponKonthoPanel() {
       </div>
 
       {/* Main Visual Stage: Large Exact Medicine Strip Photo + Warm Voice Bubble */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-        <div className="md:col-span-5 relative aspect-[4/3] w-full rounded-3xl overflow-hidden bg-surface border-2 border-white shadow-md">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div className="lg:col-span-5 relative aspect-[3/4] max-w-[300px] sm:max-w-[360px] mx-auto lg:max-w-none lg:mx-0 lg:aspect-auto lg:h-full lg:min-h-[380px] w-full rounded-3xl overflow-hidden bg-surface border-2 border-white shadow-md">
           <Image
             src={activeMed.stripImage || "/images/med-strip-bp.jpg"}
             alt={`Medicine strip for ${activeMed.label}`}
             fill
-            sizes="(max-width: 768px) 100vw, 40vw"
-            className="object-cover"
+            sizes="(max-width: 1024px) 100vw, 40vw"
+            className="object-cover object-center"
           />
           <div className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate px-3.5 py-1.5 rounded-full bg-surface/95 text-xs font-bold text-ink shadow-xs">
             {formatTime12h(activeMed.reminderTime, "en")} · {activeMed.dosage}
@@ -262,7 +265,7 @@ export function AponKonthoPanel() {
           )}
         </div>
 
-        <div className="md:col-span-7 space-y-4 min-w-0">
+        <div className="lg:col-span-7 space-y-4 min-w-0">
           <div className="rounded-3xl bg-surface/95 border border-border-soft p-4 sm:p-5 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-serif text-xl sm:text-2xl font-semibold text-ink break-words">

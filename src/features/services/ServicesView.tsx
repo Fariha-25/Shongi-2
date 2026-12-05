@@ -31,6 +31,7 @@ export function ServicesView() {
 
   const { state } = useShongi();
   const isBn = state.profile.language === "bn";
+  const isTalk = selectedTab === "companion";
 
   const tabs: { id: ServiceTab; label: string; Icon: React.ElementType }[] = [
     { id: "companion", label: isBn ? "কথা" : "Talk", Icon: MessageCircle },
@@ -38,12 +39,18 @@ export function ServicesView() {
   ];
 
   return (
-    <AppShell>
-      <div className="space-y-5 sm:space-y-6">
+    <AppShell fixedViewport={isTalk}>
+      <div
+        className={
+          isTalk
+            ? "flex-1 min-h-0 flex flex-col gap-2 sm:gap-3 lg:gap-3.5 overflow-hidden"
+            : "space-y-5 sm:space-y-6"
+        }
+      >
         <div
           role="tablist"
           aria-label="Talk and Games"
-          className="grid grid-cols-2 gap-3 max-w-md mx-auto"
+          className="grid grid-cols-2 gap-2.5 sm:gap-3 w-full max-w-md mx-auto shrink-0"
         >
           {tabs.map(({ id, label, Icon }) => {
             const active = selectedTab === id;
@@ -54,7 +61,7 @@ export function ServicesView() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setOverride({ forParam: tabParam, tab: id })}
-                className={`min-h-13 sm:min-h-14 rounded-full px-4 sm:px-5 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                className={`min-h-[48px] sm:min-h-[52px] py-2 rounded-full px-4 sm:px-5 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                   active
                     ? "elder-gradient text-white shadow-md"
                     : "bg-surface border border-border-soft text-ink hover:bg-sky-soft"
