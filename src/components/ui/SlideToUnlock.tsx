@@ -22,6 +22,7 @@ export function SlideToUnlock({
   const movedRef = useRef<boolean>(false);
 
   const [offsetX, setOffsetX] = useState(0);
+  const [maxDrag, setMaxDrag] = useState(190);
   const [dragging, setDragging] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
 
@@ -36,6 +37,8 @@ export function SlideToUnlock({
   function triggerUnlock() {
     if (unlocked) return;
     const max = getMaxDrag();
+    maxDragRef.current = max;
+    setMaxDrag(max);
     setUnlocked(true);
     setDragging(false);
     setOffsetX(max);
@@ -47,7 +50,9 @@ export function SlideToUnlock({
   function handlePointerDown(e: React.PointerEvent<HTMLButtonElement>) {
     if (unlocked) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    maxDragRef.current = getMaxDrag();
+    const max = getMaxDrag();
+    maxDragRef.current = max;
+    setMaxDrag(max);
     startXRef.current = e.clientX - offsetX;
     movedRef.current = false;
     setDragging(true);
@@ -84,8 +89,7 @@ export function SlideToUnlock({
     }
   }
 
-  const max = maxDragRef.current || 190;
-  const progress = Math.min(1, offsetX / max);
+  const progress = Math.min(1, offsetX / maxDrag);
 
   return (
     <div

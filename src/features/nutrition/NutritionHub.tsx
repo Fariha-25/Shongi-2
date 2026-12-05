@@ -84,6 +84,7 @@ export function NutritionHub({
 }: NutritionHubProps) {
   const {
     state,
+    hydrated,
     addFoodEntry,
     updateFoodEntry,
     deleteFoodEntry,
@@ -101,7 +102,12 @@ export function NutritionHub({
 
   const [activeTab, setActiveTab] = useState<FoodTab>(safeInitialTab);
   const [dietSubTab, setDietSubTab] = useState<"recipes" | "plan">("recipes");
-  const [dateLabel, setDateLabel] = useState("Today");
+  const dateLabel = hydrated
+    ? new Intl.DateTimeFormat(isBn ? "bn-BD" : "en-GB", {
+        day: "numeric",
+        month: "short",
+      }).format(new Date())
+    : "Today";
 
   // Diet & Recipes filters
   const [search, setSearch] = useState("");
@@ -132,15 +138,6 @@ export function NutritionHub({
   // Blood sugar modal stepper state
   const [sugarVal, setSugarVal] = useState(6.5);
   const [sugarTiming, setSugarTiming] = useState<SugarTiming>("Fasting");
-
-  useEffect(() => {
-    setDateLabel(
-      new Intl.DateTimeFormat(isBn ? "bn-BD" : "en-GB", {
-        day: "numeric",
-        month: "short",
-      }).format(new Date())
-    );
-  }, [isBn]);
 
   useEffect(() => {
     return () => {

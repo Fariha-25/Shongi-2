@@ -137,72 +137,75 @@ export function ShongiProvider({ children }: { children: React.ReactNode }) {
 
   // Hydrate from localStorage on client
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as Partial<ShongiStoreState>;
-        setState((prev) => ({
-          ...prev,
-          ...parsed,
-          profile: { ...prev.profile, ...(parsed.profile ?? {}) },
-          a11y: { ...prev.a11y, ...(parsed.a11y ?? {}) },
-          vitals: { ...prev.vitals, ...(parsed.vitals ?? {}) },
-          emergencyContact: {
-            ...prev.emergencyContact,
-            ...(parsed.emergencyContact ?? {}),
-          },
-          medicalProfile: {
-            ...prev.medicalProfile,
-            ...(parsed.medicalProfile ?? {}),
-          },
-          familyAlerts: parsed.familyAlerts ?? prev.familyAlerts,
-          bazarCart: parsed.bazarCart ?? prev.bazarCart,
-          monthlyEssentials:
-            parsed.monthlyEssentials ?? prev.monthlyEssentials,
-          bazarOrders: parsed.bazarOrders ?? prev.bazarOrders,
-          sugarReadings: parsed.sugarReadings ?? prev.sugarReadings,
-          medications: (parsed.medications ?? prev.medications).map((m, idx) => ({
-            ...m,
-            genericName:
-              m.genericName ||
-              (m.label.toLowerCase().includes("amlodipine") ||
-              m.label.toLowerCase().includes("camlo")
-                ? "Amlodipine"
-                : m.label.toLowerCase().includes("vitamin d")
-                  ? "Cholecalciferol (Vitamin D3)"
-                  : "General Supplement"),
-            stripImage:
-              m.stripImage ||
-              (idx % 2 === 0
-                ? "/images/med-strip-bp.jpg"
-                : "/images/med-strip-vitamin.jpg"),
-            childVoiceScriptBn:
-              m.childVoiceScriptBn ||
-              `মা, এখন ${m.label} খাওয়ার সময় হয়েছে। অনুগ্রহ করে এক গ্লাস পানি দিয়ে ওষুধটা খেয়ে নাও।`,
-          })),
-          dailyCalorieGoal: parsed.dailyCalorieGoal ?? prev.dailyCalorieGoal,
-          favoriteRecipeIds:
-            parsed.favoriteRecipeIds ?? prev.favoriteRecipeIds,
-          foodDiary: (parsed.foodDiary ?? prev.foodDiary).map((entry) => ({
-            ...entry,
-            calories: entry.calories ?? 380,
-            protein: entry.protein ?? 18,
-            carbs: entry.carbs ?? 46,
-            fat: entry.fat ?? 12,
-            timeLabel: entry.timeLabel ?? "12:30 PM",
-          })),
-        }));
-      } else {
-        setState((prev) => ({
-          ...prev,
-          weekChecklist: buildCurrentWeekChecklist(),
-        }));
+    const id = setTimeout(() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<ShongiStoreState>;
+          setState((prev) => ({
+            ...prev,
+            ...parsed,
+            profile: { ...prev.profile, ...(parsed.profile ?? {}) },
+            a11y: { ...prev.a11y, ...(parsed.a11y ?? {}) },
+            vitals: { ...prev.vitals, ...(parsed.vitals ?? {}) },
+            emergencyContact: {
+              ...prev.emergencyContact,
+              ...(parsed.emergencyContact ?? {}),
+            },
+            medicalProfile: {
+              ...prev.medicalProfile,
+              ...(parsed.medicalProfile ?? {}),
+            },
+            familyAlerts: parsed.familyAlerts ?? prev.familyAlerts,
+            bazarCart: parsed.bazarCart ?? prev.bazarCart,
+            monthlyEssentials:
+              parsed.monthlyEssentials ?? prev.monthlyEssentials,
+            bazarOrders: parsed.bazarOrders ?? prev.bazarOrders,
+            sugarReadings: parsed.sugarReadings ?? prev.sugarReadings,
+            medications: (parsed.medications ?? prev.medications).map((m, idx) => ({
+              ...m,
+              genericName:
+                m.genericName ||
+                (m.label.toLowerCase().includes("amlodipine") ||
+                m.label.toLowerCase().includes("camlo")
+                  ? "Amlodipine"
+                  : m.label.toLowerCase().includes("vitamin d")
+                    ? "Cholecalciferol (Vitamin D3)"
+                    : "General Supplement"),
+              stripImage:
+                m.stripImage ||
+                (idx % 2 === 0
+                  ? "/images/med-strip-bp.jpg"
+                  : "/images/med-strip-vitamin.jpg"),
+              childVoiceScriptBn:
+                m.childVoiceScriptBn ||
+                `মা, এখন ${m.label} খাওয়ার সময় হয়েছে। অনুগ্রহ করে এক গ্লাস পানি দিয়ে ওষুধটা খেয়ে নাও।`,
+            })),
+            dailyCalorieGoal: parsed.dailyCalorieGoal ?? prev.dailyCalorieGoal,
+            favoriteRecipeIds:
+              parsed.favoriteRecipeIds ?? prev.favoriteRecipeIds,
+            foodDiary: (parsed.foodDiary ?? prev.foodDiary).map((entry) => ({
+              ...entry,
+              calories: entry.calories ?? 380,
+              protein: entry.protein ?? 18,
+              carbs: entry.carbs ?? 46,
+              fat: entry.fat ?? 12,
+              timeLabel: entry.timeLabel ?? "12:30 PM",
+            })),
+          }));
+        } else {
+          setState((prev) => ({
+            ...prev,
+            weekChecklist: buildCurrentWeekChecklist(),
+          }));
+        }
+      } catch {
+        // Fall back to fresh sample data
+      } finally {
+        setHydrated(true);
       }
-    } catch {
-      // Fall back to fresh sample data
-    } finally {
-      setHydrated(true);
-    }
+    }, 0);
+    return () => clearTimeout(id);
   }, []);
 
   // Persist to localStorage after hydration

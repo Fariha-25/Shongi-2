@@ -39,13 +39,15 @@ export function SosBroadcastModal({
   useEffect(() => {
     if (!open) {
       sentThisOpenRef.current = false;
-      setBroadcastSent(false);
-      return;
+      const resetId = setTimeout(() => {
+        setBroadcastSent(false);
+        setGpsStatus("locating");
+      }, 0);
+      return () => clearTimeout(resetId);
     }
 
     if (sentThisOpenRef.current) return;
     sentThisOpenRef.current = true;
-    setGpsStatus("locating");
 
     const dispatchSos = (loc: { lat: number; lng: number; label: string }) => {
       const medsSummary = state.medications
@@ -90,14 +92,17 @@ export function SosBroadcastModal({
         { timeout: 4500, enableHighAccuracy: true }
       );
     } else {
-      const fallbackLoc = {
-        lat: 23.7461,
-        lng: 90.3742,
-        label: state.medicalProfile.homeAddress,
-      };
-      setGps(fallbackLoc);
-      setGpsStatus("fallback");
-      dispatchSos(fallbackLoc);
+      const fallbackId = setTimeout(() => {
+        const fallbackLoc = {
+          lat: 23.7461,
+          lng: 90.3742,
+          label: state.medicalProfile.homeAddress,
+        };
+        setGps(fallbackLoc);
+        setGpsStatus("fallback");
+        dispatchSos(fallbackLoc);
+      }, 0);
+      return () => clearTimeout(fallbackId);
     }
   }, [
     open,
