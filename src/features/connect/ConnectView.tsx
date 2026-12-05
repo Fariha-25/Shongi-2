@@ -110,9 +110,9 @@ export function ConnectView() {
 
   return (
     <AppShell>
-      <div className="space-y-7">
+      <div className="space-y-6 sm:space-y-7">
         {/* Clean Page Header */}
-        <h1 className="font-serif text-3xl sm:text-4xl font-semibold text-ink">
+        <h1 className="font-serif text-[clamp(1.6rem,6.5vw,2.25rem)] font-semibold text-ink leading-tight">
           {dict.connect.title}
         </h1>
 
@@ -120,7 +120,7 @@ export function ConnectView() {
         {state.familyAlerts.some((a) => !a.acknowledged) && (
           <section
             role="alert"
-            className="rounded-3xl bg-danger text-white p-5 space-y-3 shadow-md"
+            className="rounded-3xl bg-danger text-white p-4 sm:p-5 space-y-3 shadow-md"
           >
             <div className="flex items-center gap-2 font-extrabold text-lg">
               <AlertTriangle className="h-6 w-6 shrink-0" />
@@ -134,13 +134,13 @@ export function ConnectView() {
                   className="rounded-2xl bg-white/15 p-4 flex flex-wrap items-center justify-between gap-3"
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="font-bold text-base">{alert.title}</p>
-                    <p className="text-sm opacity-95 mt-0.5">{alert.details}</p>
+                    <p className="font-bold text-base break-words">{alert.title}</p>
+                    <p className="text-sm opacity-95 mt-0.5 break-words">{alert.details}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => acknowledgeFamilyAlert(alert.id)}
-                    className="min-h-11 px-5 rounded-full bg-white text-danger text-sm font-extrabold cursor-pointer shrink-0"
+                    className="min-h-12 px-5 rounded-full bg-white text-danger text-sm font-extrabold cursor-pointer shrink-0"
                   >
                     Okay
                   </button>
@@ -151,7 +151,7 @@ export function ConnectView() {
 
         {/* Shared Bazar List (No Money / No Payment) */}
         {state.bazarOrders.some((o) => o.status === "pending_payment") && (
-          <section className="shongi-peach-card rounded-3xl p-5 space-y-3">
+          <section className="shongi-peach-card rounded-3xl p-4 sm:p-5 space-y-3">
             <div className="flex items-center gap-2 font-extrabold text-lg text-ink">
               <ShoppingBasket className="h-6 w-6 text-brand shrink-0" />
               <span>Shared Bazar List</span>
@@ -163,7 +163,7 @@ export function ConnectView() {
                   key={order.id}
                   className="rounded-2xl bg-surface border border-border-soft p-4"
                 >
-                  <p className="font-bold text-base text-ink">
+                  <p className="font-bold text-base text-ink break-words">
                     {order.items
                       .map((i) => `${i.quantityLabel} ${i.name}`)
                       .join(", ")}
@@ -174,21 +174,21 @@ export function ConnectView() {
         )}
 
         {/* Clean Reference Layout: Family, Upcoming Call, Community, Messages */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
-          <div className="lg:col-span-7 space-y-7">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-7">
+          <div className="lg:col-span-7 space-y-6 sm:space-y-7">
             {/* Family & Friends Circles */}
             <section className="space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold text-ink">
                 {dict.connect.familyFriends}
               </h2>
 
-              <div className="flex items-start gap-4 overflow-x-auto pb-2">
+              <div className="flex items-start gap-3.5 sm:gap-4 overflow-x-auto snap-x snap-mandatory pb-2">
                 {state.contacts.map((person) => (
                   <button
                     key={person.id}
                     type="button"
                     onClick={() => setSelectedContact(person)}
-                    className="flex flex-col items-center gap-2 shrink-0 w-22 group cursor-pointer"
+                    className="flex flex-col items-center gap-2 shrink-0 snap-start w-22 group cursor-pointer"
                   >
                     <span
                       style={{ backgroundColor: person.avatarColor }}
@@ -208,7 +208,7 @@ export function ConnectView() {
                 <button
                   type="button"
                   onClick={() => setAddContactOpen(true)}
-                  className="flex flex-col items-center gap-2 shrink-0 w-22 cursor-pointer group"
+                  className="flex flex-col items-center gap-2 shrink-0 snap-start w-22 cursor-pointer group"
                 >
                   <span className="h-18 w-18 rounded-full bg-surface border-2 border-dashed border-border-soft flex items-center justify-center text-ink-secondary group-hover:border-brand group-hover:text-brand transition-colors">
                     <Plus className="h-7 w-7" />
@@ -222,13 +222,13 @@ export function ConnectView() {
 
             {/* Upcoming Call Peach Hero Card */}
             {nextVideoOrPhone && (
-              <section className="shongi-peach-card rounded-[2rem] p-6 flex items-center justify-between gap-4">
-                <div className="space-y-3 min-w-0">
+              <section className="shongi-peach-card rounded-[1.75rem] sm:rounded-[2rem] p-4 sm:p-6 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-3 min-w-0 flex-1">
                   <span className="text-xs font-bold uppercase tracking-wider text-ink-secondary block">
                     {dict.connect.upcomingCall}
                   </span>
                   <div>
-                    <h3 className="text-xl font-bold text-ink leading-snug">
+                    <h3 className="text-xl font-bold text-ink leading-snug break-words">
                       {nextVideoOrPhone.callType === "video"
                         ? `Video call with ${nextVideoOrPhone.contactName}`
                         : nextVideoOrPhone.contactName}
@@ -245,38 +245,38 @@ export function ConnectView() {
                     onClick={() =>
                       notify(`Joining call with ${nextVideoOrPhone.contactName}...`)
                     }
-                    className="min-h-13 px-7 rounded-full bg-brand text-white text-base font-bold hover:bg-brand-hover transition-colors cursor-pointer inline-flex items-center gap-2"
+                    className="w-full sm:w-auto min-h-13 px-7 rounded-full bg-brand text-white text-base font-bold hover:bg-brand-hover transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
                   >
-                    <Video className="h-5 w-5" />
+                    <Video className="h-5 w-5 shrink-0" />
                     <span>{dict.connect.join}</span>
                   </button>
                 </div>
-                <div className="relative h-28 w-36 sm:h-34 sm:w-44 shrink-0 rounded-2xl overflow-hidden border border-[#EED2BC]">
+                <div className="relative w-full aspect-[16/9] sm:aspect-auto sm:h-34 sm:w-44 shrink-0 rounded-2xl overflow-hidden border border-[#EED2BC]">
                   <Image
                     src="/images/connect-videocall.jpg"
                     alt="Warm family video call"
                     fill
-                    sizes="180px"
+                    sizes="(max-width: 640px) 100vw, 180px"
                     className="object-cover"
                   />
                 </div>
               </section>
             )}
 
-            {/* Community 3-Card Row */}
+            {/* Community 3-Card Row (Stacks horizontally on < 440px) */}
             <section className="space-y-4">
               <h2 className="text-xl sm:text-2xl font-bold text-ink">
                 {dict.connect.community}
               </h2>
 
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 min-[440px]:grid-cols-3 gap-2.5 sm:gap-3">
                 {communityCards.map(
-                  ({ item, title, bg, iconColor, Icon }) => (
+                  ({ item, title, desc, bg, iconColor, Icon }) => (
                     <button
                       key={title}
                       type="button"
                       onClick={() => item && setActiveCommunity(item)}
-                      className={`${bg} rounded-3xl p-4 border border-white/80 text-center flex flex-col items-center justify-center gap-2.5 min-h-[136px] hover:shadow-md transition-all cursor-pointer relative`}
+                      className={`${bg} rounded-2xl sm:rounded-3xl px-4 py-3.5 min-[440px]:p-4 border border-white/80 flex flex-row min-[440px]:flex-col items-center justify-start min-[440px]:justify-center text-left min-[440px]:text-center gap-3 min-[440px]:gap-2.5 min-h-18 min-[440px]:min-h-[136px] hover:shadow-md transition-all cursor-pointer relative`}
                     >
                       {item?.joined && (
                         <span className="absolute top-2.5 right-2.5 h-6 w-6 rounded-full bg-brand text-white flex items-center justify-center">
@@ -284,13 +284,18 @@ export function ConnectView() {
                         </span>
                       )}
                       <span
-                        className={`h-12 w-12 rounded-2xl bg-surface/90 flex items-center justify-center ${iconColor}`}
+                        className={`h-12 w-12 rounded-2xl bg-surface/90 flex items-center justify-center shrink-0 ${iconColor}`}
                       >
                         <Icon className="h-6 w-6" />
                       </span>
-                      <p className="text-sm sm:text-base font-bold text-ink leading-tight">
-                        {title}
-                      </p>
+                      <div className="min-w-0">
+                        <p className="text-base font-bold text-ink leading-tight break-words">
+                          {title}
+                        </p>
+                        <p className="min-[440px]:hidden text-xs text-ink-secondary mt-0.5 truncate">
+                          {desc}
+                        </p>
+                      </div>
                     </button>
                   )
                 )}
@@ -304,7 +309,7 @@ export function ConnectView() {
               {dict.connect.messages}
             </h2>
 
-            <div className="shongi-card rounded-[2rem] divide-y divide-border-soft overflow-hidden">
+            <div className="shongi-card rounded-[1.75rem] sm:rounded-[2rem] divide-y divide-border-soft overflow-hidden">
               {state.messages.map((msg) => (
                 <button
                   key={msg.id}
@@ -313,11 +318,11 @@ export function ConnectView() {
                     markMessageRead(msg.id);
                     setActiveMessage(msg);
                   }}
-                  className="w-full p-5 flex items-center gap-4 text-left hover:bg-canvas transition-colors cursor-pointer"
+                  className="w-full p-4 sm:p-5 flex items-center gap-3.5 sm:gap-4 text-left hover:bg-canvas transition-colors cursor-pointer"
                 >
                   <span
                     style={{ backgroundColor: msg.avatarColor }}
-                    className="h-14 w-14 rounded-full shrink-0 flex items-center justify-center font-bold text-base text-ink relative"
+                    className="h-12 w-12 sm:h-14 sm:w-14 rounded-full shrink-0 flex items-center justify-center font-bold text-base text-ink relative"
                   >
                     {msg.initials}
                     {msg.unread && (
@@ -326,14 +331,14 @@ export function ConnectView() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="font-bold text-lg text-ink truncate">
+                      <p className="font-bold text-base sm:text-lg text-ink truncate">
                         {msg.senderName}
                       </p>
                       <span className="text-xs sm:text-sm text-ink-muted shrink-0">
                         {msg.timeLabel}
                       </span>
                     </div>
-                    <p className="text-base text-ink-secondary truncate mt-0.5">
+                    <p className="text-sm sm:text-base text-ink-secondary truncate mt-0.5">
                       {msg.preview}
                     </p>
                   </div>
@@ -428,18 +433,18 @@ export function ConnectView() {
                 </div>
               ))}
             </div>
-            <form onSubmit={handleSendReply} className="flex gap-2.5 pt-2">
+            <form onSubmit={handleSendReply} className="flex items-center gap-2 pt-2">
               <input
                 value={replyText}
                 onChange={(e) => setReplyText(e.target.value)}
                 placeholder={dict.connect.typeReply}
-                className="flex-1 min-h-13 rounded-2xl bg-canvas border border-border-soft px-4 text-base text-ink"
+                className="flex-1 min-w-0 min-h-13 rounded-2xl bg-canvas border border-border-soft px-4 text-base text-ink"
               />
               <button
                 type="submit"
-                className="min-h-13 px-5 rounded-2xl bg-brand text-white font-bold flex items-center gap-1.5 hover:bg-brand-hover cursor-pointer"
+                className="min-h-13 px-4 sm:px-5 rounded-2xl bg-brand text-white font-bold flex items-center gap-1.5 hover:bg-brand-hover cursor-pointer shrink-0"
               >
-                <Send className="h-5 w-5" />
+                <Send className="h-5 w-5 shrink-0" />
                 <span>{dict.connect.sendReply}</span>
               </button>
             </form>

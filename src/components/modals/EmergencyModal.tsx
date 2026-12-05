@@ -54,10 +54,10 @@ export function EmergencyModal({
         </a>
 
         <div className="rounded-2xl bg-canvas border border-border-soft p-4 space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-ink font-semibold">
-              <UserCheck className="h-5 w-5 text-brand" />
-              <span>{dict.emergency.trustedTitle}</span>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-ink font-semibold min-w-0">
+              <UserCheck className="h-5 w-5 text-brand shrink-0" />
+              <span className="break-words">{dict.emergency.trustedTitle}</span>
             </div>
             <button
               type="button"
@@ -67,7 +67,7 @@ export function EmergencyModal({
                 setPhone(state.emergencyContact.phone);
                 setEditing((v) => !v);
               }}
-              className="text-sm font-semibold text-brand underline underline-offset-4 cursor-pointer min-h-10 px-2"
+              className="text-sm font-semibold text-brand-ink underline underline-offset-4 cursor-pointer min-h-12 px-3 shrink-0"
             >
               {editing ? "Cancel" : "Edit"}
             </button>
@@ -77,9 +77,9 @@ export function EmergencyModal({
             telHref ? (
               <a
                 href={telHref}
-                className="w-full min-h-13 rounded-2xl bg-brand text-white font-semibold px-4 py-3 flex items-center justify-center gap-2.5 hover:bg-brand-hover transition-colors"
+                className="w-full min-h-14 rounded-2xl bg-brand text-white font-semibold px-4 py-3 flex items-center justify-center gap-2.5 text-center leading-snug break-words hover:bg-brand-hover transition-colors"
               >
-                <Phone className="h-5 w-5" />
+                <Phone className="h-5 w-5 shrink-0" />
                 <span>
                   Call {state.emergencyContact.name}
                   {state.emergencyContact.relationship
@@ -139,7 +139,7 @@ export function EmergencyModal({
           )}
         </div>
 
-        <p className="text-xs text-ink-muted flex items-start gap-2 leading-relaxed">
+        <p className="text-xs sm:text-sm text-ink-muted flex items-start gap-2 leading-relaxed">
           <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
           <span>{dict.emergency.disclaimer}</span>
         </p>

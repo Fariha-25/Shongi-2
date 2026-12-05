@@ -43,13 +43,13 @@ export function PharmacyPanel() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       {/* Pharmacy Order Handoff */}
-      <section className="lg:col-span-7 shongi-card rounded-[1.75rem] p-5 sm:p-6 space-y-5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="h-11 w-11 rounded-2xl bg-sky-soft text-[#497BA3] flex items-center justify-center">
+      <section className="lg:col-span-7 shongi-card rounded-[1.75rem] p-4 sm:p-6 space-y-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <span className="h-11 w-11 rounded-2xl bg-sky-soft text-[#497BA3] flex items-center justify-center shrink-0">
               <ShoppingBag className="h-5 w-5" />
             </span>
-            <div>
+            <div className="min-w-0">
               <h2 className="font-serif text-2xl font-semibold text-ink">
                 Order Medicine
               </h2>
@@ -72,7 +72,7 @@ export function PharmacyPanel() {
                 key={med.id}
                 type="button"
                 onClick={() => setMedicineName(med.label)}
-                className={`min-h-10 px-3.5 rounded-full text-sm font-semibold border transition-colors cursor-pointer ${
+                className={`min-h-12 px-3.5 rounded-full text-sm font-semibold border transition-colors cursor-pointer ${
                   medicineName === med.label
                     ? "bg-brand text-white border-brand"
                     : "bg-canvas border-border-soft text-ink hover:bg-peach-soft"
@@ -98,7 +98,7 @@ export function PharmacyPanel() {
             />
           </label>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
             <label className="block space-y-1.5">
               <span className="text-sm font-semibold text-ink">Quantity</span>
               <select
@@ -170,10 +170,10 @@ export function PharmacyPanel() {
               href={handoff.url}
               target="_blank"
               rel="noreferrer"
-              className="min-h-11 px-5 rounded-full bg-brand text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-brand-hover"
+              className="min-h-12 px-5 rounded-full bg-brand text-white text-sm font-semibold inline-flex items-center gap-2 hover:bg-brand-hover"
             >
               <span>Continue to {handoff.pharmacyName}</span>
-              <ExternalLink className="h-4 w-4" />
+              <ExternalLink className="h-4 w-4 shrink-0" />
             </a>
           </div>
         )}

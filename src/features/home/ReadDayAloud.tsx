@@ -6,7 +6,7 @@ import { speakWarmFemaleVoice, stopBanglaSpeech } from "@/lib/bangla-voice";
 import { formatCallDateTime, formatTime12h } from "@/lib/format";
 import { useShongi } from "@/lib/store";
 
-export function ReadDayAloudButton() {
+export function ReadDayAloudButton({ className = "" }: { className?: string }) {
   const { state, notify } = useShongi();
   const [speaking, setSpeaking] = useState(false);
   const lang = state.profile.language;
@@ -83,7 +83,7 @@ export function ReadDayAloudButton() {
         speaking
           ? "bg-brand text-white border-brand"
           : "bg-surface border-border-soft text-ink hover:bg-peach-soft"
-      }`}
+      } ${className}`}
     >
       {speaking ? (
         <>

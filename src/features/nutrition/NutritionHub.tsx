@@ -334,15 +334,15 @@ export function NutritionHub({
           1. MINIMAL TOP HEADER
          ================================================================= */}
       <header className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
+        <h1 className="text-[clamp(1.6rem,6.5vw,2.25rem)] font-extrabold tracking-tight text-ink leading-tight">
           {isBn ? "খাবার" : "Food"}
         </h1>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="px-3.5 py-1.5 rounded-full bg-sage-soft border border-[#C6ECE0] text-xs font-bold text-[#22967D]">
+          <span className="px-3.5 py-1.5 rounded-full bg-sage-soft border border-[#C6ECE0] text-xs font-bold text-[#156F5B]">
             {isBn ? "সুগার বান্ধব" : "Diabetic Safe"}
           </span>
-          <span className="px-3.5 py-1.5 rounded-full bg-sky-soft border border-border-soft text-xs font-bold text-brand">
+          <span className="px-3.5 py-1.5 rounded-full bg-sky-soft border border-border-soft text-xs font-bold text-brand-ink">
             {isBn ? "কম লবণ · নরম" : "Low Salt · Soft"}
           </span>
         </div>
@@ -354,8 +354,10 @@ export function NutritionHub({
       <div
         role="tablist"
         aria-label={isBn ? "খাবারের বিভাগ" : "Food sections"}
-        className={`shongi-card rounded-[1.6rem] p-2 grid gap-1.5 ${
-          showSugarAndHotlines ? "grid-cols-4" : "grid-cols-3"
+        className={`shongi-card rounded-[1.5rem] sm:rounded-[1.6rem] p-2 grid gap-1.5 ${
+          showSugarAndHotlines
+            ? "grid-cols-2 min-[520px]:grid-cols-4"
+            : "grid-cols-3"
         }`}
       >
         {coTabs.map((tab) => {
@@ -368,7 +370,9 @@ export function NutritionHub({
               role="tab"
               aria-selected={active}
               onClick={() => setActiveTab(tab.id)}
-              className={`min-h-13 sm:min-h-14 rounded-2xl px-2 sm:px-4 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-xs sm:text-sm transition-all cursor-pointer ${
+              className={`min-h-13 sm:min-h-14 rounded-2xl px-2.5 sm:px-4 flex items-center justify-center gap-1.5 sm:gap-2 text-xs min-[360px]:text-sm min-w-0 transition-all cursor-pointer ${
+                !showSugarAndHotlines ? "flex-col sm:flex-row" : ""
+              } ${
                 active
                   ? "elder-gradient text-white shadow-md font-extrabold"
                   : "bg-transparent text-ink-secondary hover:bg-sky-soft hover:text-ink font-bold"
@@ -376,11 +380,11 @@ export function NutritionHub({
             >
               <Icon
                 className={`h-4.5 w-4.5 shrink-0 ${
-                  !active && tab.id === "scan" ? "text-brand" : ""
+                  !active && tab.id === "scan" ? "text-brand-ink" : ""
                 }`}
                 strokeWidth={2.2}
               />
-              <span className="truncate max-w-full">
+              <span className="leading-tight text-center break-words">
                 {isBn ? tab.labelBn : tab.labelEn}
               </span>
             </button>
@@ -395,10 +399,10 @@ export function NutritionHub({
         <section
           role="tabpanel"
           aria-label={isBn ? "খাবার যোগ" : "Add Food"}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start"
         >
           {/* Left: Clean Segmented Meal Arc + Water Row + Sky-Soft '+' Bar */}
-          <div className="lg:col-span-5 shongi-peach-card rounded-[2.2rem] p-5 sm:p-6 space-y-5">
+          <div className="lg:col-span-5 shongi-peach-card rounded-[1.75rem] sm:rounded-[2.2rem] p-4 sm:p-6 space-y-5">
             <h2 className="text-center text-base font-extrabold text-ink">
               {isBn ? "আজকের খাবার" : "Today's Meals"}
             </h2>
@@ -418,9 +422,9 @@ export function NutritionHub({
             />
 
             {/* Single Calm Water Row */}
-            <div className="rounded-2xl bg-surface border border-border-soft p-3.5 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <Droplet className="h-5 w-5 text-brand" />
+            <div className="rounded-2xl bg-surface border border-border-soft p-3.5 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <Droplet className="h-5 w-5 text-brand-ink shrink-0" />
                 <span className="text-sm sm:text-base font-bold text-ink">
                   {isBn
                     ? `পানি · ${state.vitals.waterCups}/${state.vitals.waterGoal} গ্লাস`
@@ -433,7 +437,7 @@ export function NutritionHub({
                 aria-label={
                   isBn ? "১ গ্লাস পানি যোগ করুন" : "Add 1 cup of water"
                 }
-                className="min-h-10 px-4 rounded-full bg-sky-soft hover:bg-peach border border-border-soft text-brand text-sm font-extrabold cursor-pointer transition-colors"
+                className="min-h-12 px-4 rounded-full bg-sky-soft hover:bg-peach border border-border-soft text-brand-ink text-sm font-extrabold cursor-pointer transition-colors shrink-0"
               >
                 +1 💧
               </button>
@@ -445,7 +449,7 @@ export function NutritionHub({
               onClick={openAddMeal}
               className="w-full min-h-13 rounded-2xl elder-gradient elder-gradient-hover text-white font-extrabold text-base inline-flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer"
             >
-              <Plus className="h-5 w-5" strokeWidth={2.4} />
+              <Plus className="h-5 w-5 shrink-0" strokeWidth={2.4} />
               <span>{isBn ? "খাবার যোগ করুন" : "Add Food"}</span>
             </button>
           </div>
@@ -464,7 +468,7 @@ export function NutritionHub({
             </div>
 
             {state.foodDiary.length === 0 ? (
-              <div className="shongi-card rounded-[1.85rem] p-7 text-center space-y-3">
+              <div className="shongi-card rounded-[1.85rem] p-6 sm:p-7 text-center space-y-3">
                 <p className="text-base font-bold text-ink-secondary">
                   {isBn
                     ? "আজ এখনো কোনো খাবার যোগ করা হয়নি"
@@ -484,10 +488,10 @@ export function NutritionHub({
                 {state.foodDiary.map((entry) => (
                   <article
                     key={entry.id}
-                    className="shongi-card rounded-[1.75rem] p-4 sm:p-5 flex items-center justify-between gap-3"
+                    className="shongi-card rounded-[1.5rem] sm:rounded-[1.75rem] p-3.5 sm:p-5 flex items-center justify-between gap-3"
                   >
-                    <div className="flex items-center gap-3.5 min-w-0">
-                      <div className="relative h-14 w-14 rounded-full overflow-hidden border border-border-soft bg-canvas shrink-0">
+                    <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                      <div className="relative h-12 w-12 sm:h-14 sm:w-14 rounded-full overflow-hidden border border-border-soft bg-canvas shrink-0">
                         {entry.image ? (
                           <Image
                             src={entry.image}
@@ -503,25 +507,25 @@ export function NutritionHub({
                         )}
                       </div>
 
-                      <div className="min-w-0">
-                        <span className="text-[11px] font-extrabold uppercase tracking-wide text-brand">
+                      <div className="min-w-0 flex-1">
+                        <span className="text-xs font-extrabold uppercase tracking-wide text-brand-ink">
                           {entry.meal}
                         </span>
-                        <p className="font-extrabold text-base sm:text-lg text-ink leading-snug truncate">
+                        <p className="font-extrabold text-base sm:text-lg text-ink leading-snug line-clamp-2 break-words">
                           {entry.food}
                         </p>
-                        <p className="text-xs font-medium text-ink-secondary mt-0.5">
+                        <p className="text-xs sm:text-sm font-medium text-ink-secondary mt-0.5">
                           {entry.portion} · {entry.timeLabel}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex items-center gap-1 shrink-0">
                       <button
                         type="button"
                         onClick={() => openEditMeal(entry)}
                         aria-label={`Edit ${entry.food}`}
-                        className="min-h-11 min-w-11 rounded-full bg-canvas hover:bg-sky-soft border border-border-soft text-ink flex items-center justify-center transition-colors cursor-pointer"
+                        className="min-h-12 min-w-12 rounded-full bg-canvas hover:bg-sky-soft border border-border-soft text-ink flex items-center justify-center transition-colors cursor-pointer"
                       >
                         <Pencil className="h-4 w-4" />
                       </button>
@@ -529,7 +533,7 @@ export function NutritionHub({
                         type="button"
                         onClick={() => deleteFoodEntry(entry.id)}
                         aria-label={`Remove ${entry.food}`}
-                        className="min-h-11 min-w-11 rounded-full hover:bg-danger-soft text-ink-muted hover:text-danger flex items-center justify-center transition-colors cursor-pointer"
+                        className="min-h-12 min-w-12 rounded-full hover:bg-danger-soft text-ink-muted hover:text-danger flex items-center justify-center transition-colors cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -541,21 +545,21 @@ export function NutritionHub({
 
             {/* Compact Grocery Hotline Call Bar */}
             {showSugarAndHotlines && (
-              <div className="shongi-card rounded-[1.85rem] p-4 space-y-2.5">
+              <div className="shongi-card rounded-[1.75rem] sm:rounded-[1.85rem] p-4 space-y-2.5">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-ink-secondary">
                   {isBn ? "বাজার হটলাইন কল" : "Food & Grocery Hotlines"}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <a
                     href="tel:16469"
-                    className="min-h-12 rounded-2xl bg-[#4E9BEF] hover:bg-[#3A88DE] text-white px-4 py-2.5 flex items-center justify-center gap-2 font-bold text-sm shadow-xs"
+                    className="min-h-13 rounded-2xl bg-[#3B89DE] hover:bg-[#2F79CA] text-white px-4 py-2.5 flex items-center justify-center gap-2 font-bold text-sm sm:text-base text-center leading-snug shadow-xs"
                   >
                     <Phone className="h-4 w-4 shrink-0" />
                     <span>স্বপ্ন · Shwapno (16469)</span>
                   </a>
                   <a
                     href="tel:01933117755"
-                    className="min-h-12 rounded-2xl bg-[#45CBB0] hover:bg-[#34B59B] text-white px-4 py-2.5 flex items-center justify-center gap-2 font-bold text-sm shadow-xs"
+                    className="min-h-13 rounded-2xl bg-[#2FB69D] hover:bg-[#259F88] text-white px-4 py-2.5 flex items-center justify-center gap-2 font-bold text-sm sm:text-base text-center leading-snug shadow-xs"
                   >
                     <Phone className="h-4 w-4 shrink-0" />
                     <span>মীনা বাজার · 01933-117755</span>
@@ -578,11 +582,11 @@ export function NutritionHub({
         >
           {/* Clean 2-Pill Inner Sub-Tab Switcher */}
           <div className="flex justify-center sm:justify-start">
-            <div className="inline-flex rounded-full bg-surface border border-border-soft p-1.5 gap-1 shadow-xs">
+            <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex rounded-full bg-surface border border-border-soft p-1.5 gap-1 shadow-xs">
               <button
                 type="button"
                 onClick={() => setDietSubTab("recipes")}
-                className={`min-h-11 px-5 rounded-full text-sm font-bold transition-all cursor-pointer ${
+                className={`min-h-12 px-4 sm:px-5 rounded-full text-sm font-bold transition-all cursor-pointer ${
                   dietSubTab === "recipes"
                     ? "elder-gradient text-white shadow-sm"
                     : "text-ink-secondary hover:text-ink"
@@ -593,7 +597,7 @@ export function NutritionHub({
               <button
                 type="button"
                 onClick={() => setDietSubTab("plan")}
-                className={`min-h-11 px-5 rounded-full text-sm font-bold transition-all cursor-pointer ${
+                className={`min-h-12 px-4 sm:px-5 rounded-full text-sm font-bold transition-all cursor-pointer ${
                   dietSubTab === "plan"
                     ? "elder-gradient text-white shadow-sm"
                     : "text-ink-secondary hover:text-ink"
@@ -605,7 +609,7 @@ export function NutritionHub({
           </div>
 
           {dietSubTab === "recipes" ? (
-            <div className="shongi-card rounded-[2.2rem] p-5 sm:p-6 space-y-5">
+            <div className="shongi-card rounded-[1.75rem] sm:rounded-[2.2rem] p-4 sm:p-6 space-y-5">
               {/* Search Bar */}
               <div className="relative">
                 <Search className="h-5 w-5 text-ink-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -623,7 +627,7 @@ export function NutritionHub({
               </div>
 
               {/* Category Square Tiles */}
-              <div className="flex items-center gap-3 overflow-x-auto pb-1">
+              <div className="flex items-center gap-3 overflow-x-auto snap-x snap-mandatory pb-2">
                 {ELDER_RECIPE_CATEGORIES.map((cat) => {
                   const active = category === cat.id;
                   return (
@@ -631,7 +635,7 @@ export function NutritionHub({
                       key={cat.id}
                       type="button"
                       onClick={() => setCategory(cat.id)}
-                      className="flex flex-col items-center gap-1.5 shrink-0 cursor-pointer group"
+                      className="flex flex-col items-center gap-1.5 min-w-16 shrink-0 snap-start cursor-pointer group"
                     >
                       <span
                         className={`h-16 w-16 rounded-2xl border flex items-center justify-center text-2xl transition-all shadow-xs ${
@@ -645,7 +649,7 @@ export function NutritionHub({
                       <span
                         className={`text-xs ${
                           active
-                            ? "font-bold text-brand"
+                            ? "font-bold text-brand-ink"
                             : "font-medium text-ink-secondary"
                         }`}
                       >
@@ -657,12 +661,12 @@ export function NutritionHub({
               </div>
 
               {/* Header + Brand Count Pill + See All */}
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <h2 className="text-xl font-extrabold text-ink">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <h2 className="text-lg sm:text-xl font-extrabold text-ink">
                     {isBn ? "বয়স্কদের স্বাস্থ্যকর রেসিপি" : "Elder Recipes"}
                   </h2>
-                  <span className="h-6 min-w-6 px-2 rounded-full bg-brand text-white text-xs font-bold inline-flex items-center justify-center">
+                  <span className="h-6 min-w-6 px-2 rounded-full bg-brand text-white text-xs font-bold inline-flex items-center justify-center shrink-0">
                     {filteredRecipes.length}
                   </span>
                 </div>
@@ -671,7 +675,7 @@ export function NutritionHub({
                   <button
                     type="button"
                     onClick={() => setShowAllRecipes((v) => !v)}
-                    className="text-sm font-semibold text-brand hover:underline cursor-pointer min-h-10 px-2"
+                    className="text-sm font-semibold text-brand-ink hover:underline cursor-pointer min-h-12 px-2 shrink-0"
                   >
                     {showAllRecipes
                       ? isBn
@@ -696,28 +700,28 @@ export function NutritionHub({
                       setCategory("all");
                       setSearch("");
                     }}
-                    className="min-h-11 px-4 rounded-full elder-gradient text-white text-sm font-bold cursor-pointer"
+                    className="min-h-12 px-5 rounded-full elder-gradient text-white text-sm font-bold cursor-pointer"
                   >
                     {isBn ? "সব দেখুন" : "Reset filter"}
                   </button>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
                   {visibleRecipes.map((recipe) => {
                     const isFav = state.favoriteRecipeIds.includes(recipe.id);
                     return (
                       <article
                         key={recipe.id}
-                        className="bg-canvas rounded-[1.85rem] border border-border-soft shadow-xs p-5 flex flex-col justify-between gap-4 hover:border-brand/40 transition-colors"
+                        className="bg-canvas rounded-[1.5rem] sm:rounded-[1.85rem] border border-border-soft shadow-xs p-4 sm:p-5 flex flex-col justify-between gap-4 hover:border-brand/40 transition-colors"
                       >
                         <div className="space-y-2">
                           <div className="flex items-start justify-between gap-2">
-                            <div>
-                              <h3 className="font-extrabold text-base sm:text-lg text-ink leading-snug">
+                            <div className="min-w-0">
+                              <h3 className="font-extrabold text-base sm:text-lg text-ink leading-snug break-words">
                                 {isBn ? recipe.titleBn : recipe.title}
                               </h3>
                               <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-secondary mt-1">
-                                <span className="h-5 w-5 rounded-full bg-brand text-white inline-flex items-center justify-center">
+                                <span className="h-5 w-5 rounded-full bg-brand text-white inline-flex items-center justify-center shrink-0">
                                   <Clock className="h-3 w-3" />
                                 </span>
                                 <span>
@@ -734,7 +738,7 @@ export function NutritionHub({
                                   ? `Remove ${recipe.title} from favorites`
                                   : `Save ${recipe.title} to favorites`
                               }
-                              className="min-h-10 min-w-10 rounded-full hover:bg-surface flex items-center justify-center cursor-pointer"
+                              className="min-h-12 min-w-12 rounded-full hover:bg-surface flex items-center justify-center cursor-pointer shrink-0"
                             >
                               <Star
                                 className={`h-5 w-5 transition-colors ${
@@ -746,7 +750,7 @@ export function NutritionHub({
                             </button>
                           </div>
 
-                          <span className="inline-block px-2.5 py-0.5 rounded-full bg-sage-soft text-[#22967D] text-[11px] font-bold">
+                          <span className="inline-block px-2.5 py-0.5 rounded-full bg-sage-soft text-[#156F5B] text-xs font-bold">
                             {isBn ? recipe.dietTagBn : recipe.dietTag}
                           </span>
                         </div>
@@ -755,7 +759,7 @@ export function NutritionHub({
                         <button
                           type="button"
                           onClick={() => setSelectedRecipe(recipe)}
-                          className="relative mx-auto h-44 w-44 rounded-full overflow-hidden border-4 border-surface shadow-sm hover:scale-[1.03] transition-transform cursor-pointer"
+                          className="relative mx-auto h-36 w-36 sm:h-44 sm:w-44 rounded-full overflow-hidden border-4 border-surface shadow-sm hover:scale-[1.03] transition-transform cursor-pointer"
                         >
                           <Image
                             src={recipe.image}
@@ -768,7 +772,7 @@ export function NutritionHub({
 
                         {/* Metrics Row (Zero calories!) */}
                         <div className="space-y-3 pt-1">
-                          <div className="flex items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
                               <span className="text-xs font-semibold text-ink-secondary">
                                 {isBn ? "সহজ" : recipe.difficulty}
@@ -790,8 +794,6 @@ export function NutritionHub({
                               </div>
                             </div>
 
-                            <span className="h-5 w-px bg-border-soft" />
-
                             <span className="text-sm sm:text-base font-extrabold text-ink">
                               {isBn ? recipe.shortTagBn : recipe.shortTag}
                             </span>
@@ -801,14 +803,14 @@ export function NutritionHub({
                             <button
                               type="button"
                               onClick={() => setSelectedRecipe(recipe)}
-                              className="min-h-11 rounded-full bg-sky-soft hover:bg-peach border border-border-soft text-xs font-bold text-brand transition-colors cursor-pointer"
+                              className="min-h-12 rounded-full bg-sky-soft hover:bg-peach border border-border-soft text-sm font-bold text-brand-ink transition-colors cursor-pointer"
                             >
                               {isBn ? "বিস্তারিত" : "View"}
                             </button>
                             <button
                               type="button"
                               onClick={() => handleLogRecipe(recipe)}
-                              className="min-h-11 rounded-full elder-gradient elder-gradient-hover text-white text-xs font-bold transition-all cursor-pointer"
+                              className="min-h-12 rounded-full elder-gradient elder-gradient-hover text-white text-sm font-bold transition-all cursor-pointer"
                             >
                               {isBn ? "+ যোগ করুন" : "+ Add"}
                             </button>
@@ -821,7 +823,7 @@ export function NutritionHub({
               )}
             </div>
           ) : (
-            <div className="shongi-card rounded-[2.2rem] p-5 sm:p-6 space-y-5">
+            <div className="shongi-card rounded-[1.75rem] sm:rounded-[2.2rem] p-4 sm:p-6 space-y-5">
               {/* Condition Filters */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -837,7 +839,7 @@ export function NutritionHub({
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2">
                   {(
                     [
                       { id: "all", en: "All", bn: "সব" },
@@ -852,7 +854,7 @@ export function NutritionHub({
                         key={pill.id}
                         type="button"
                         onClick={() => setDietFilter(pill.id)}
-                        className={`min-h-10 px-3.5 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
+                        className={`min-h-11 px-3.5 rounded-full text-sm font-bold transition-all cursor-pointer ${
                           active
                             ? "elder-gradient text-white shadow-sm"
                             : "bg-canvas border border-border-soft text-ink-secondary hover:bg-sky-soft"
@@ -880,7 +882,7 @@ export function NutritionHub({
                   return (
                     <article
                       key={slot.id}
-                      className="bg-canvas rounded-[1.75rem] border border-border-soft p-4 flex flex-col justify-between gap-3"
+                      className="bg-canvas rounded-[1.5rem] sm:rounded-[1.75rem] border border-border-soft p-4 flex flex-col justify-between gap-3"
                     >
                       <div className="flex items-start gap-3">
                         <div className="relative h-14 w-14 rounded-full overflow-hidden border border-border-soft shrink-0">
@@ -893,26 +895,26 @@ export function NutritionHub({
                           />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="text-xs font-extrabold text-brand uppercase tracking-wide">
+                          <div className="flex flex-wrap items-center justify-between gap-1.5">
+                            <span className="text-xs font-extrabold text-brand-ink uppercase tracking-wide">
                               {isBn
                                 ? slot.labelBn
                                 : `${slot.labelEn} · ${slot.timeLabel}`}
                             </span>
-                            <span className="px-2 py-0.5 rounded-full bg-sage-soft text-[#22967D] text-[10px] font-bold shrink-0">
+                            <span className="px-2 py-0.5 rounded-full bg-sage-soft text-[#156F5B] text-xs font-bold shrink-0">
                               {isBn ? slot.tagBn : slot.tagEn}
                             </span>
                           </div>
-                          <h3 className="font-extrabold text-base text-ink leading-snug mt-0.5">
+                          <h3 className="font-extrabold text-base text-ink leading-snug mt-0.5 break-words">
                             {isBn ? slot.mealBn : slot.mealEn}
                           </h3>
-                          <p className="text-xs font-semibold text-ink-secondary mt-0.5">
+                          <p className="text-xs sm:text-sm font-semibold text-ink-secondary mt-0.5">
                             {isBn ? slot.portionBn : slot.portionEn}
                           </p>
                         </div>
                       </div>
 
-                      <p className="rounded-xl bg-surface border border-border-soft px-3 py-2 text-xs font-medium text-ink-secondary leading-relaxed">
+                      <p className="rounded-xl bg-surface border border-border-soft px-3 py-2 text-xs sm:text-sm font-medium text-ink-secondary leading-relaxed">
                         {tip}
                       </p>
 
@@ -925,18 +927,18 @@ export function NutritionHub({
                               ? `${slot.mealBn} শুনুন`
                               : `Listen to ${slot.mealEn}`
                           }
-                          className="min-h-10 px-3 rounded-full bg-sky-soft hover:bg-peach text-brand text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                          className="min-h-12 px-4 rounded-full bg-sky-soft hover:bg-peach text-brand-ink text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
                         >
-                          <Volume2 className="h-4 w-4" />
+                          <Volume2 className="h-4 w-4 shrink-0" />
                           <span>{isBn ? "শুনুন" : "Listen"}</span>
                         </button>
 
                         <button
                           type="button"
                           onClick={() => handleLogDietSlot(slot)}
-                          className="min-h-10 px-4 rounded-full elder-gradient elder-gradient-hover text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                          className="min-h-12 px-4 rounded-full elder-gradient elder-gradient-hover text-white text-sm font-bold inline-flex items-center gap-1 cursor-pointer"
                         >
-                          <Plus className="h-3.5 w-3.5" />
+                          <Plus className="h-4 w-4 shrink-0" />
                           <span>{isBn ? "যোগ" : "+ Add"}</span>
                         </button>
                       </div>
@@ -995,7 +997,7 @@ export function NutritionHub({
         <section
           role="tabpanel"
           aria-label={isBn ? "প্লেট স্ক্যান" : "Scan Plate"}
-          className="max-w-xl mx-auto shongi-card rounded-[2.2rem] overflow-hidden"
+          className="max-w-xl mx-auto shongi-card rounded-[1.75rem] sm:rounded-[2.2rem] overflow-hidden"
         >
           <input
             ref={photoInputRef}
@@ -1005,7 +1007,7 @@ export function NutritionHub({
             className="hidden"
           />
 
-          <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] bg-canvas overflow-hidden">
+          <div className="relative w-full aspect-[4/3] sm:aspect-[16/9] bg-canvas overflow-hidden">
             {uploadedPhotoUrl ? (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img
@@ -1033,17 +1035,17 @@ export function NutritionHub({
                   key={pin.labelEn}
                   className={`absolute ${pin.positionClass} flex flex-col items-center`}
                 >
-                  <span className="px-3.5 py-1.5 rounded-full bg-surface/95 backdrop-blur-xs border border-border-soft text-xs sm:text-sm font-extrabold text-ink shadow-sm">
+                  <span className="px-2 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-surface/95 backdrop-blur-xs border border-border-soft text-[11px] sm:text-sm font-extrabold text-ink shadow-sm whitespace-nowrap">
                     {isBn ? pin.labelBn : pin.labelEn}
                   </span>
-                  <span className="w-px h-9 sm:h-11 bg-surface/90" />
+                  <span className="w-px h-5 sm:h-11 bg-surface/90" />
                   <span className="h-2.5 w-2.5 rounded-full bg-brand ring-2 ring-surface shadow-xs" />
                 </div>
               ))}
           </div>
 
-          <div className="px-6 pb-7 pt-1 text-center flex flex-col items-center gap-4">
-            <span className="px-3.5 py-1 rounded-full bg-sage-soft text-[#22967D] text-xs font-extrabold">
+          <div className="px-4 sm:px-6 pb-6 sm:pb-7 pt-1 text-center flex flex-col items-center gap-4">
+            <span className="px-3.5 py-1 rounded-full bg-sage-soft text-[#156F5B] text-xs font-extrabold">
               {uploadedPhotoUrl
                 ? isBn
                   ? "সুষম ও নিরাপদ"
@@ -1054,7 +1056,7 @@ export function NutritionHub({
             </span>
 
             <div className="space-y-1.5 max-w-md">
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-ink leading-tight tracking-tight">
+              <h2 className="text-[clamp(1.35rem,5.5vw,1.85rem)] font-extrabold text-ink leading-tight tracking-tight">
                 {isBn
                   ? "সহজে খাবার যাচাই করুন"
                   : "Your Food, Checked Simply"}
@@ -1086,8 +1088,8 @@ export function NutritionHub({
               </div>
             )}
 
-            {/* Interactive Carousel Dots */}
-            <div className="flex items-center gap-2">
+            {/* Interactive Carousel Dots (44x44px touch targets) */}
+            <div className="flex items-center gap-1">
               {AI_PLATE_SAMPLES.map((sample, idx) => {
                 const isActive = !uploadedPhotoUrl && idx === activeAiSlide;
                 return (
@@ -1099,12 +1101,16 @@ export function NutritionHub({
                       setActiveAiSlide(idx);
                     }}
                     aria-label={`View sample ${sample.name}`}
-                    className={`h-2 rounded-full transition-all cursor-pointer ${
-                      isActive
-                        ? "w-5 bg-brand"
-                        : "w-2 bg-border-soft hover:bg-ink-muted"
-                    }`}
-                  />
+                    className="min-h-12 min-w-12 inline-flex items-center justify-center cursor-pointer"
+                  >
+                    <span
+                      className={`h-2.5 rounded-full transition-all ${
+                        isActive
+                          ? "w-6 bg-brand"
+                          : "w-2.5 bg-border-soft hover:bg-ink-muted"
+                      }`}
+                    />
+                  </button>
                 );
               })}
             </div>
@@ -1116,7 +1122,7 @@ export function NutritionHub({
                 onClick={() => photoInputRef.current?.click()}
                 className="w-full min-h-13 rounded-full elder-gradient elder-gradient-hover text-white text-base font-bold transition-all cursor-pointer inline-flex items-center justify-center gap-2 shadow-sm"
               >
-                <Camera className="h-4.5 w-4.5" />
+                <Camera className="h-4.5 w-4.5 shrink-0" />
                 <span>
                   {isBn ? "প্লেটের ছবি আপলোড করুন" : "Upload Plate Photo"}
                 </span>
@@ -1138,9 +1144,9 @@ export function NutritionHub({
                     handleLogAiPlate(currentHeroPlate);
                   }
                 }}
-                className="w-full min-h-12 rounded-full bg-sky-soft hover:bg-peach border border-border-soft text-brand text-sm font-extrabold transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                className="w-full min-h-12 rounded-full bg-sky-soft hover:bg-peach border border-border-soft text-brand-ink text-sm font-extrabold transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
               >
-                <Sparkles className="h-4 w-4" />
+                <Sparkles className="h-4 w-4 shrink-0" />
                 <span>{isBn ? "+ আমার খাবারে যোগ করুন" : "+ Add to My Food"}</span>
               </button>
             </div>
@@ -1155,14 +1161,14 @@ export function NutritionHub({
         <section
           role="tabpanel"
           aria-label={isBn ? "রক্তের সুগার" : "Blood Sugar"}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start"
         >
           {/* Left: Current Reading + 7-Reading Trend Chart + Log CTA */}
-          <div className="lg:col-span-6 shongi-peach-card rounded-[2.2rem] p-5 sm:p-6 space-y-5">
-            <div className="flex items-start justify-between gap-3">
-              <div className="space-y-1.5">
+          <div className="lg:col-span-6 shongi-peach-card rounded-[1.75rem] sm:rounded-[2.2rem] p-4 sm:p-6 space-y-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="space-y-1.5 min-w-0">
                 <div className="inline-flex items-center gap-2 text-sm font-bold text-ink-secondary">
-                  <Droplet className="h-4.5 w-4.5 text-brand fill-brand/20" />
+                  <Droplet className="h-4.5 w-4.5 text-brand fill-brand/20 shrink-0" />
                   <span>
                     {isBn ? "রক্তের সুগার স্তর" : "Blood Sugar Level"}
                   </span>
@@ -1170,7 +1176,7 @@ export function NutritionHub({
 
                 {latestSugar && latestSugarStatus ? (
                   <>
-                    <p className="text-4xl sm:text-5xl font-extrabold text-brand tracking-tight leading-none">
+                    <p className="text-[clamp(2.1rem,9vw,3rem)] font-extrabold text-brand tracking-tight leading-none tabular-nums">
                       {latestSugar.mmol.toFixed(1)}{" "}
                       <span className="text-lg font-bold text-ink-secondary">
                         mmol/L
@@ -1209,20 +1215,20 @@ export function NutritionHub({
                       latestSugarStatus.voiceEn
                     )
                   }
-                  className="min-h-11 px-4 rounded-full bg-surface border border-border-soft text-brand text-xs font-bold inline-flex items-center gap-1.5 shadow-xs hover:bg-sky-soft cursor-pointer shrink-0"
+                  className="min-h-12 px-4 rounded-full bg-surface border border-border-soft text-brand-ink text-sm font-bold inline-flex items-center gap-1.5 shadow-xs hover:bg-sky-soft cursor-pointer shrink-0"
                 >
-                  <Volume2 className="h-4 w-4" />
+                  <Volume2 className="h-4 w-4 shrink-0" />
                   <span>{isBn ? "শুনুন" : "Listen"}</span>
                 </button>
               )}
             </div>
 
             {chartReadings.length > 0 && (
-              <div className="rounded-3xl bg-surface/95 border border-border-soft p-4 space-y-2.5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+              <div className="rounded-3xl bg-surface/95 border border-border-soft p-3.5 sm:p-4 space-y-2.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                   {isBn ? "সাম্প্রতিক সুগার ধারা" : "Recent Trend (mmol/L)"}
                 </p>
-                <div className="grid grid-cols-5 sm:grid-cols-7 gap-2 items-end h-28 pt-1">
+                <div className="flex items-end justify-between gap-1 sm:gap-2 h-32 pt-1">
                   {chartReadings.map((r) => {
                     const st = getSugarStatus(r.mmol, r.timing);
                     const pct = Math.max(
@@ -1232,12 +1238,12 @@ export function NutritionHub({
                     return (
                       <div
                         key={r.id}
-                        className="flex flex-col items-center justify-end gap-1 h-full"
+                        className="flex-1 min-w-0 flex flex-col items-center justify-end gap-1 h-full"
                       >
-                        <span className="text-[11px] font-extrabold text-ink">
+                        <span className="text-[11px] font-extrabold text-ink tabular-nums">
                           {r.mmol.toFixed(1)}
                         </span>
-                        <div className="w-full max-w-8 flex-1 flex items-end">
+                        <div className="w-full max-w-8 flex-1 flex items-end justify-center">
                           <span
                             style={{
                               height: `${pct}%`,
@@ -1273,7 +1279,7 @@ export function NutritionHub({
               onClick={() => setSugarModalOpen(true)}
               className="w-full min-h-14 rounded-full elder-gradient elder-gradient-hover text-white font-bold text-base flex items-center justify-center gap-2 shadow-md cursor-pointer"
             >
-              <Plus className="h-5 w-5" />
+              <Plus className="h-5 w-5 shrink-0" />
               <span>
                 {isBn ? "নতুন সুগার মাপ যোগ করুন" : "Log Blood Sugar"}
               </span>
@@ -1282,7 +1288,7 @@ export function NutritionHub({
 
           {/* Right: Spacious Sugar History + Grocery Hotlines */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="shongi-card rounded-[2.2rem] p-5 sm:p-6 space-y-3.5">
+            <div className="shongi-card rounded-[1.75rem] sm:rounded-[2.2rem] p-4 sm:p-6 space-y-3.5">
               <h2 className="text-xl font-extrabold text-ink">
                 {isBn ? "সুগার তালিকা" : "Sugar History"}
               </h2>
@@ -1293,14 +1299,14 @@ export function NutritionHub({
                   return (
                     <div
                       key={item.id}
-                      className="rounded-2xl bg-canvas border border-border-soft px-4 py-3 flex items-center justify-between gap-3"
+                      className="rounded-2xl bg-canvas border border-border-soft px-3.5 sm:px-4 py-3 flex flex-col min-[380px]:flex-row min-[380px]:items-center justify-between gap-2.5"
                     >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <span className="text-2xl font-extrabold text-brand shrink-0">
+                      <div className="flex items-center gap-3 min-w-0 flex-1">
+                        <span className="text-2xl font-extrabold text-brand shrink-0 tabular-nums">
                           {item.mmol.toFixed(1)}
                         </span>
-                        <div className="min-w-0">
-                          <p className="font-bold text-sm text-ink truncate">
+                        <div className="min-w-0 flex-1">
+                          <p className="font-bold text-sm text-ink break-words">
                             {item.timing} ·{" "}
                             <span className="text-ink-secondary font-semibold">
                               {Math.round(item.mmol * 18)} mg/dL
@@ -1312,7 +1318,7 @@ export function NutritionHub({
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex items-center justify-end gap-1.5 shrink-0">
                         <span
                           className={`px-3 py-1 rounded-full text-xs font-extrabold ${st.badgeClass}`}
                         >
@@ -1322,7 +1328,7 @@ export function NutritionHub({
                           type="button"
                           onClick={() => deleteSugarReading(item.id)}
                           aria-label={isBn ? "মুছুন" : "Delete reading"}
-                          className="min-h-10 min-w-10 rounded-full hover:bg-danger-soft text-ink-muted hover:text-danger flex items-center justify-center cursor-pointer"
+                          className="min-h-12 min-w-12 rounded-full hover:bg-danger-soft text-ink-muted hover:text-danger flex items-center justify-center cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -1333,21 +1339,21 @@ export function NutritionHub({
               </div>
             </div>
 
-            <div className="shongi-card rounded-[2.2rem] p-5 space-y-3">
+            <div className="shongi-card rounded-[1.75rem] sm:rounded-[2.2rem] p-4 sm:p-5 space-y-3">
               <h2 className="text-lg font-extrabold text-ink">
                 {isBn ? "বাজার হটলাইন কল" : "Food & Grocery Hotlines"}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <a
                   href="tel:16469"
-                  className="min-h-13 rounded-2xl bg-[#4E9BEF] hover:bg-[#3A88DE] text-white px-4 py-3 flex items-center justify-center gap-2 font-bold text-sm shadow-xs"
+                  className="min-h-13 rounded-2xl bg-[#3B89DE] hover:bg-[#2F79CA] text-white px-4 py-3 flex items-center justify-center gap-2 font-bold text-sm sm:text-base text-center leading-snug shadow-xs"
                 >
                   <Phone className="h-4 w-4 shrink-0" />
                   <span>স্বপ্ন · Shwapno (16469)</span>
                 </a>
                 <a
                   href="tel:01933117755"
-                  className="min-h-13 rounded-2xl bg-[#45CBB0] hover:bg-[#34B59B] text-white px-4 py-3 flex items-center justify-center gap-2 font-bold text-sm shadow-xs"
+                  className="min-h-13 rounded-2xl bg-[#2FB69D] hover:bg-[#259F88] text-white px-4 py-3 flex items-center justify-center gap-2 font-bold text-sm sm:text-base text-center leading-snug shadow-xs"
                 >
                   <Phone className="h-4 w-4 shrink-0" />
                   <span>মীনা বাজার · 01933-117755</span>
@@ -1377,19 +1383,26 @@ export function NutritionHub({
         }
       >
         <form onSubmit={handleSaveMeal} className="space-y-4">
-          <div className="grid grid-cols-4 gap-2">
-            {(["Breakfast", "Lunch", "Dinner", "Snack"] as const).map((m) => (
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {(
+              [
+                { id: "Breakfast", bn: "নাশতা" },
+                { id: "Lunch", bn: "দুপুর" },
+                { id: "Dinner", bn: "রাত" },
+                { id: "Snack", bn: "হালকা" },
+              ] as const
+            ).map((m) => (
               <button
-                key={m}
+                key={m.id}
                 type="button"
-                onClick={() => setMealType(m)}
-                className={`min-h-11 rounded-full text-xs sm:text-sm font-bold border transition-all cursor-pointer ${
-                  mealType === m
+                onClick={() => setMealType(m.id)}
+                className={`min-h-12 rounded-full text-sm font-bold border transition-all cursor-pointer ${
+                  mealType === m.id
                     ? "elder-gradient text-white border-transparent shadow-sm"
                     : "bg-canvas border-border-soft text-ink-secondary"
                 }`}
               >
-                {m}
+                {isBn ? m.bn : m.id}
               </button>
             ))}
           </div>
@@ -1412,9 +1425,9 @@ export function NutritionHub({
                         setPortion(nextPortion);
                         setMealImage(preset.image);
                       }}
-                      className={`min-h-10 px-3 rounded-full border text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                      className={`min-h-11 px-3 rounded-full border text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                         foodName === label
-                          ? "bg-sky-soft border-brand text-brand"
+                          ? "bg-sky-soft border-brand text-brand-ink"
                           : "bg-canvas border-border-soft text-ink hover:bg-sky-soft"
                       }`}
                     >
@@ -1498,7 +1511,7 @@ export function NutritionHub({
       >
         {selectedRecipe && (
           <div className="space-y-4">
-            <div className="relative mx-auto h-48 w-48 rounded-full overflow-hidden border-4 border-sky-soft shadow-sm">
+            <div className="relative mx-auto h-36 w-36 sm:h-48 sm:w-48 rounded-full overflow-hidden border-4 border-sky-soft shadow-sm">
               <Image
                 src={selectedRecipe.image}
                 alt={isBn ? selectedRecipe.titleBn : selectedRecipe.title}
@@ -1509,7 +1522,7 @@ export function NutritionHub({
             </div>
 
             <div className="text-center space-y-2">
-              <span className="inline-block px-3 py-1 rounded-full bg-sage-soft text-[#22967D] text-xs font-bold">
+              <span className="inline-block px-3 py-1 rounded-full bg-sage-soft text-[#156F5B] text-xs font-bold">
                 {isBn ? selectedRecipe.safetyNoteBn : selectedRecipe.safetyNote}
               </span>
               <p className="text-sm sm:text-base text-ink-secondary leading-relaxed">
@@ -1519,7 +1532,7 @@ export function NutritionHub({
               </p>
             </div>
 
-            <div className="grid grid-cols-3 gap-2 text-center">
+            <div className="grid grid-cols-1 min-[360px]:grid-cols-3 gap-2 text-center">
               {selectedRecipe.highlights.map((hl) => (
                 <div
                   key={hl.en}
@@ -1533,7 +1546,7 @@ export function NutritionHub({
             </div>
 
             <div className="rounded-2xl bg-canvas border border-border-soft p-4 space-y-2">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                   {isBn ? "সহজ উপকরণ" : "Simple Ingredients"}
                 </p>
@@ -1542,9 +1555,9 @@ export function NutritionHub({
                   onClick={() =>
                     speakText(selectedRecipe.voiceBn, selectedRecipe.voiceEn)
                   }
-                  className="min-h-9 px-3 rounded-full bg-surface border border-border-soft text-xs font-bold text-brand inline-flex items-center gap-1 cursor-pointer"
+                  className="min-h-11 px-3.5 rounded-full bg-surface border border-border-soft text-xs font-bold text-brand-ink inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Volume2 className="h-3.5 w-3.5" />
+                  <Volume2 className="h-4 w-4" />
                   <span>{isBn ? "শুনুন" : "Listen"}</span>
                 </button>
               </div>
@@ -1578,24 +1591,30 @@ export function NutritionHub({
           title={isBn ? "সুগার মাপ যোগ করুন" : "Log Blood Sugar"}
         >
           <form onSubmit={handleSaveSugar} className="space-y-6">
-            <div className="grid grid-cols-3 gap-2.5">
-              {(["Fasting", "After Meal", "Bedtime"] as const).map((slot) => (
+            <div className="grid grid-cols-3 gap-2">
+              {(
+                [
+                  { id: "Fasting", bn: "খালি পেটে" },
+                  { id: "After Meal", bn: "খাওয়ার পর" },
+                  { id: "Bedtime", bn: "রাতে" },
+                ] as const
+              ).map((slot) => (
                 <button
-                  key={slot}
+                  key={slot.id}
                   type="button"
-                  onClick={() => setSugarTiming(slot)}
-                  className={`min-h-12 rounded-full text-xs sm:text-sm font-extrabold border transition-all cursor-pointer ${
-                    sugarTiming === slot
+                  onClick={() => setSugarTiming(slot.id)}
+                  className={`min-h-12 px-2 rounded-full text-xs sm:text-sm font-extrabold border transition-all cursor-pointer ${
+                    sugarTiming === slot.id
                       ? "elder-gradient text-white border-transparent shadow-sm"
                       : "bg-canvas border-border-soft text-ink"
                   }`}
                 >
-                  {slot}
+                  {isBn ? slot.bn : slot.id}
                 </button>
               ))}
             </div>
 
-            <div className="rounded-3xl bg-canvas border border-border-soft p-5 flex items-center justify-between gap-4">
+            <div className="rounded-3xl bg-canvas border border-border-soft p-3.5 sm:p-5 flex items-center justify-between gap-2 sm:gap-4">
               <button
                 type="button"
                 onClick={() =>
@@ -1604,16 +1623,16 @@ export function NutritionHub({
                   )
                 }
                 aria-label="Decrease sugar reading"
-                className="h-14 w-14 rounded-full bg-surface border border-border-soft text-ink flex items-center justify-center shadow-xs hover:bg-sky-soft cursor-pointer"
+                className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-surface border border-border-soft text-ink flex items-center justify-center shadow-xs hover:bg-sky-soft cursor-pointer shrink-0"
               >
-                <Minus className="h-7 w-7" />
+                <Minus className="h-6 w-6 sm:h-7 sm:w-7" />
               </button>
 
-              <div className="text-center">
-                <p className="text-5xl font-extrabold text-brand leading-none">
+              <div className="text-center min-w-0">
+                <p className="text-4xl sm:text-5xl font-extrabold text-brand leading-none tabular-nums">
                   {sugarVal.toFixed(1)}
                 </p>
-                <p className="text-sm font-bold text-ink-secondary mt-1">
+                <p className="text-xs sm:text-sm font-bold text-ink-secondary mt-1">
                   mmol/L ({Math.round(sugarVal * 18)} mg/dL)
                 </p>
               </div>
@@ -1626,9 +1645,9 @@ export function NutritionHub({
                   )
                 }
                 aria-label="Increase sugar reading"
-                className="h-14 w-14 rounded-full bg-surface border border-border-soft text-ink flex items-center justify-center shadow-xs hover:bg-sky-soft cursor-pointer"
+                className="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-surface border border-border-soft text-ink flex items-center justify-center shadow-xs hover:bg-sky-soft cursor-pointer shrink-0"
               >
-                <Plus className="h-7 w-7" />
+                <Plus className="h-6 w-6 sm:h-7 sm:w-7" />
               </button>
             </div>
 

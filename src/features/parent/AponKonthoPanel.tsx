@@ -155,7 +155,7 @@ export function AponKonthoPanel() {
   return (
     <section
       aria-labelledby="apon-kontho-heading"
-      className={`rounded-[2rem] p-5 sm:p-7 transition-all border-2 ${
+      className={`rounded-[1.75rem] sm:rounded-[2rem] p-4 sm:p-7 transition-all border-2 ${
         alertLit && !activeMed.taken
           ? "bg-peach border-accent shadow-lg ring-4 ring-accent/20"
           : "shongi-card border-border-soft"
@@ -163,7 +163,7 @@ export function AponKonthoPanel() {
     >
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           <span
             className={`h-12 w-12 rounded-2xl flex items-center justify-center shrink-0 ${
               alertLit && !activeMed.taken
@@ -173,10 +173,10 @@ export function AponKonthoPanel() {
           >
             <BellRing className="h-6 w-6" />
           </span>
-          <div>
+          <div className="min-w-0">
             <h2
               id="apon-kontho-heading"
-              className="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-tight"
+              className="font-serif text-[clamp(1.3rem,5.5vw,1.9rem)] font-semibold text-ink leading-tight break-words"
             >
               আপন কণ্ঠ · Apon Kontho
             </h2>
@@ -191,18 +191,18 @@ export function AponKonthoPanel() {
           <button
             type="button"
             onClick={handleStopVoice}
-            className="min-h-12 px-5 rounded-full bg-danger text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer shadow-sm"
+            className="w-full sm:w-auto min-h-12 px-5 rounded-full bg-danger text-white font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer shadow-sm shrink-0"
           >
-            <Square className="h-4 w-4 fill-current" />
+            <Square className="h-4 w-4 fill-current shrink-0" />
             <span>থামান (Stop)</span>
           </button>
         ) : (
           <button
             type="button"
             onClick={triggerAponKontho}
-            className="min-h-12 px-5 rounded-full bg-brand text-white font-bold text-sm inline-flex items-center gap-2 hover:bg-brand-hover transition-colors cursor-pointer shadow-sm"
+            className="w-full sm:w-auto min-h-12 px-5 rounded-full bg-brand text-white font-bold text-sm inline-flex items-center justify-center gap-2 hover:bg-brand-hover transition-colors cursor-pointer shadow-sm shrink-0"
           >
-            <Volume2 className="h-5 w-5" />
+            <Volume2 className="h-5 w-5 shrink-0" />
             <span>
               {activeMed.recordedAudioUrl
                 ? "সন্তানের কণ্ঠে শুনুন"
@@ -224,17 +224,17 @@ export function AponKonthoPanel() {
                 setSelectedMedId(med.id);
                 setAlertLit(!med.taken);
               }}
-              className={`min-h-11 px-4 rounded-full text-sm font-bold border transition-all cursor-pointer inline-flex items-center gap-2 ${
+              className={`min-h-12 px-3.5 rounded-full text-sm font-bold border transition-all cursor-pointer inline-flex items-center gap-2 max-w-full ${
                 isSelected
                   ? "bg-brand text-white border-brand shadow-xs"
                   : med.taken
-                    ? "bg-sage-soft text-brand border-brand/25"
+                    ? "bg-sage-soft text-mint-ink border-brand/25"
                     : "bg-surface border-border-soft text-ink hover:bg-canvas"
               }`}
             >
-              {med.taken && <Check className="h-4 w-4" />}
-              <span>{med.label}</span>
-              <span className="opacity-80 text-xs">
+              {med.taken && <Check className="h-4 w-4 shrink-0" />}
+              <span className="truncate">{med.label}</span>
+              <span className="opacity-85 text-xs shrink-0">
                 {formatTime12h(med.reminderTime, "bn")}
               </span>
             </button>
@@ -252,7 +252,7 @@ export function AponKonthoPanel() {
             sizes="(max-width: 768px) 100vw, 40vw"
             className="object-cover"
           />
-          <div className="absolute top-3 left-3 px-3.5 py-1.5 rounded-full bg-surface/95 text-xs font-bold text-ink shadow-xs">
+          <div className="absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate px-3.5 py-1.5 rounded-full bg-surface/95 text-xs font-bold text-ink shadow-xs">
             {formatTime12h(activeMed.reminderTime, "en")} · {activeMed.dosage}
           </div>
           {snoozeMinsLeft > 0 && !activeMed.taken && (
@@ -262,23 +262,23 @@ export function AponKonthoPanel() {
           )}
         </div>
 
-        <div className="md:col-span-7 space-y-4">
+        <div className="md:col-span-7 space-y-4 min-w-0">
           <div className="rounded-3xl bg-surface/95 border border-border-soft p-4 sm:p-5 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-serif text-2xl font-semibold text-ink">
+              <h3 className="font-serif text-xl sm:text-2xl font-semibold text-ink break-words">
                 {activeMed.label}
               </h3>
-              <span className="text-xs font-bold px-3 py-1 rounded-full bg-sage-soft text-brand">
+              <span className="text-xs font-bold px-3 py-1 rounded-full bg-sage-soft text-mint-ink">
                 {activeMed.genericName}
               </span>
             </div>
-            <p className="text-base sm:text-lg font-medium text-ink leading-relaxed">
+            <p className="text-base sm:text-lg font-medium text-ink leading-relaxed break-words">
               “
               {activeMed.childVoiceScriptBn ||
                 `মা, নাশতার পরের ${activeMed.label} ওষুধটা খেয়ে নাও।`}
               ”
             </p>
-            <p className="text-xs text-ink-secondary">
+            <p className="text-xs sm:text-sm text-ink-secondary">
               {activeMed.dosage} · {activeMed.instructions}
               {activeMed.recordedAudioUrl
                 ? " · 🎙️ Pre-recorded child's voice attached"
@@ -287,7 +287,7 @@ export function AponKonthoPanel() {
           </div>
 
           {/* GIANT ZERO-TEXT-CONFUSION BUTTONS: Green "Kheyechi" & Yellow "Pore Khabo" */}
-          <div className="grid grid-cols-2 gap-3.5">
+          <div className="shongi-quick-grid grid grid-cols-1 min-[350px]:grid-cols-2 gap-3">
             <button
               type="button"
               onClick={handleTaken}
@@ -325,7 +325,7 @@ export function AponKonthoPanel() {
 
           {/* Family Child-Voice Recorder Bar */}
           <div className="rounded-2xl bg-surface/80 border border-border-soft px-4 py-3 flex flex-wrap items-center justify-between gap-2.5">
-            <div className="text-xs text-ink-secondary">
+            <div className="text-xs sm:text-sm text-ink-secondary min-w-0">
               <strong className="text-ink">Child&apos;s Voice Clip:</strong>{" "}
               {activeMed.recordedAudioUrl
                 ? "Custom voice saved for this pill"
@@ -336,7 +336,7 @@ export function AponKonthoPanel() {
                 <button
                   type="button"
                   onClick={stopRecordingChildVoice}
-                  className="min-h-10 px-3.5 rounded-full bg-danger text-white text-xs font-bold inline-flex items-center gap-1.5 animate-pulse cursor-pointer"
+                  className="min-h-12 px-4 rounded-full bg-danger text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 animate-pulse cursor-pointer"
                 >
                   <Square className="h-3.5 w-3.5 fill-current" />
                   <span>Stop Recording</span>
@@ -345,9 +345,9 @@ export function AponKonthoPanel() {
                 <button
                   type="button"
                   onClick={() => void startRecordingChildVoice()}
-                  className="min-h-10 px-3.5 rounded-full bg-canvas border border-border-soft text-ink text-xs font-bold inline-flex items-center gap-1.5 hover:bg-sage-soft hover:text-brand cursor-pointer"
+                  className="min-h-12 px-4 rounded-full bg-canvas border border-border-soft text-ink text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 hover:bg-sage-soft hover:text-mint-ink cursor-pointer"
                 >
-                  <Mic className="h-3.5 w-3.5 text-brand" />
+                  <Mic className="h-4 w-4 text-brand-ink" />
                   <span>
                     {activeMed.recordedAudioUrl ? "Re-record" : "Record Voice"}
                   </span>
@@ -358,7 +358,7 @@ export function AponKonthoPanel() {
                   type="button"
                   onClick={() => saveMedVoiceClip(activeMed.id, undefined)}
                   aria-label="Delete custom voice clip"
-                  className="min-h-10 min-w-10 rounded-full bg-danger-soft text-danger flex items-center justify-center cursor-pointer"
+                  className="min-h-12 min-w-12 rounded-full bg-danger-soft text-danger flex items-center justify-center cursor-pointer"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

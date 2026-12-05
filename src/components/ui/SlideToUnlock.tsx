@@ -90,7 +90,7 @@ export function SlideToUnlock({
   return (
     <div
       ref={trackRef}
-      className="relative w-full max-w-[268px] h-[70px] rounded-full bg-gradient-to-r from-[#4A95EC] via-[#4BB6DC] to-[#46D2AD] p-[7px] shadow-[0_14px_34px_rgba(74,154,239,0.34)] select-none touch-none flex items-center"
+      className="relative w-full max-w-[268px] min-w-[220px] h-[70px] rounded-full bg-gradient-to-r from-[#4A95EC] via-[#4BB6DC] to-[#46D2AD] p-[7px] shadow-[0_14px_34px_rgba(74,154,239,0.34)] select-none touch-none flex items-center"
       aria-label={label}
     >
       {/* Animated >>> Chevrons Track Cue */}

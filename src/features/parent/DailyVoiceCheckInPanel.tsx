@@ -183,17 +183,17 @@ export function DailyVoiceCheckInPanel() {
   return (
     <section
       aria-labelledby="daily-voice-checkin-heading"
-      className={`rounded-[2rem] p-5 sm:p-6 space-y-5 border-2 transition-all ${
+      className={`rounded-[1.75rem] sm:rounded-[2rem] p-4 sm:p-6 space-y-5 border-2 transition-all ${
         promptActive
           ? "bg-peach-soft border-brand shadow-lg"
           : "shongi-card border-border-soft"
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <h2
             id="daily-voice-checkin-heading"
-            className="font-serif text-2xl font-semibold text-ink"
+            className="font-serif text-[clamp(1.25rem,5vw,1.6rem)] font-semibold text-ink leading-snug"
           >
             আমি ভালো আছি · Daily “I&apos;m Okay” Check-In
           </h2>
@@ -202,21 +202,21 @@ export function DailyVoiceCheckInPanel() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => startCheckInPrompt("morning")}
-            className="min-h-11 px-4 rounded-full bg-amber-soft text-[#8F6021] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 hover:brightness-95 cursor-pointer"
+            className="flex-1 sm:flex-none min-h-12 px-4 rounded-full bg-amber-soft text-[#7A4F16] text-sm font-bold inline-flex items-center justify-center gap-1.5 hover:brightness-95 cursor-pointer"
           >
-            <Sun className="h-4 w-4" />
+            <Sun className="h-4 w-4 shrink-0" />
             <span>Morning Prompt</span>
           </button>
           <button
             type="button"
             onClick={() => startCheckInPrompt("evening")}
-            className="min-h-11 px-4 rounded-full bg-lavender-soft text-[#5D498F] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 hover:brightness-95 cursor-pointer"
+            className="flex-1 sm:flex-none min-h-12 px-4 rounded-full bg-lavender-soft text-[#4B397A] text-sm font-bold inline-flex items-center justify-center gap-1.5 hover:brightness-95 cursor-pointer"
           >
-            <Moon className="h-4 w-4" />
+            <Moon className="h-4 w-4 shrink-0" />
             <span>Evening Prompt</span>
           </button>
         </div>
@@ -273,9 +273,9 @@ export function DailyVoiceCheckInPanel() {
         <button
           type="button"
           onClick={handleOkay}
-          className="w-full min-h-18 rounded-3xl bg-[#2D6A4F] hover:bg-[#23543E] text-white font-extrabold text-xl px-6 flex items-center justify-center gap-3 shadow-md transition-transform active:scale-[0.99] cursor-pointer"
+          className="w-full min-h-18 rounded-3xl bg-[#2D6A4F] hover:bg-[#23543E] text-white font-extrabold text-lg sm:text-xl px-5 py-3.5 flex items-center justify-center gap-3 text-center leading-snug shadow-md transition-transform active:scale-[0.99] cursor-pointer"
         >
-          <CheckCircle2 className="h-7 w-7" />
+          <CheckCircle2 className="h-7 w-7 shrink-0" />
           <span>আমি ভালো আছি · I&apos;m Okay</span>
         </button>
 
@@ -285,10 +285,10 @@ export function DailyVoiceCheckInPanel() {
               key={s.id}
               type="button"
               onClick={() => handleSymptom(s.bn, s.en)}
-              className="min-h-15 rounded-2xl bg-danger-soft hover:bg-danger hover:text-white border border-danger/30 text-danger font-bold px-4 py-3 flex flex-col items-center justify-center transition-colors cursor-pointer"
+              className="min-h-16 rounded-2xl bg-danger-soft hover:bg-danger hover:text-white border border-danger/30 text-danger font-bold px-4 py-3 flex flex-col items-center justify-center text-center transition-colors cursor-pointer"
             >
               <span className="text-base">{s.bn}</span>
-              <span className="text-xs opacity-85">{s.en} → Red Alert</span>
+              <span className="text-xs opacity-90">{s.en} → Red Alert</span>
             </button>
           ))}
         </div>

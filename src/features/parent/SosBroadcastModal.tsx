@@ -142,19 +142,19 @@ export function SosBroadcastModal({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <a
             href="tel:999"
-            className="min-h-14 rounded-2xl bg-[#C62828] hover:bg-[#A81E1E] text-white font-extrabold text-base px-4 flex items-center justify-center gap-2.5 shadow-sm"
+            className="min-h-14 rounded-2xl bg-[#C62828] hover:bg-[#A81E1E] text-white font-extrabold text-base px-4 py-3 flex items-center justify-center gap-2.5 text-center leading-snug shadow-sm"
           >
-            <Phone className="h-5 w-5" />
+            <Phone className="h-5 w-5 shrink-0" />
             <span>Call 999 (Emergency)</span>
           </a>
 
           {trustedTel && (
             <a
               href={trustedTel}
-              className="min-h-14 rounded-2xl bg-brand hover:bg-brand-hover text-white font-bold text-base px-4 flex items-center justify-center gap-2.5 shadow-sm"
+              className="min-h-14 rounded-2xl bg-brand hover:bg-brand-hover text-white font-bold text-base px-4 py-3 flex items-center justify-center gap-2.5 text-center leading-snug shadow-sm"
             >
-              <Phone className="h-5 w-5" />
-              <span>Call {state.emergencyContact.name}</span>
+              <Phone className="h-5 w-5 shrink-0" />
+              <span className="break-words">Call {state.emergencyContact.name}</span>
             </a>
           )}
         </div>
@@ -162,9 +162,9 @@ export function SosBroadcastModal({
         {/* Broadcasted Medical & GPS Packet */}
         <div className="rounded-2xl bg-canvas border border-border-soft p-4 space-y-3 text-sm">
           <div className="flex items-start justify-between gap-3">
-            <div className="flex items-start gap-2.5">
+            <div className="flex items-start gap-2.5 min-w-0 flex-1">
               <MapPin className="h-5 w-5 text-danger shrink-0 mt-0.5" />
-              <div>
+              <div className="min-w-0">
                 <p className="font-bold text-ink">
                   {gpsStatus === "ready"
                     ? "Live GPS Location"
@@ -172,24 +172,24 @@ export function SosBroadcastModal({
                       ? "Locating GPS..."
                       : "Saved Home Location"}
                 </p>
-                <p className="text-xs text-ink-secondary mt-0.5">{gps.label}</p>
+                <p className="text-xs sm:text-sm text-ink-secondary mt-0.5 break-words">{gps.label}</p>
               </div>
             </div>
             <a
               href={mapsUrl}
               target="_blank"
               rel="noreferrer"
-              className="text-xs font-bold text-brand inline-flex items-center gap-1 hover:underline shrink-0"
+              className="min-h-11 px-3 rounded-full bg-surface border border-border-soft text-xs font-bold text-brand-ink inline-flex items-center gap-1 hover:bg-sky-soft shrink-0"
             >
               <span>Map</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 pt-2 border-t border-border-soft">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 gap-2.5 pt-2 border-t border-border-soft">
             <div className="rounded-xl bg-surface border border-border-soft p-3">
-              <p className="text-[11px] font-bold text-ink-muted flex items-center gap-1">
-                <Droplet className="h-3.5 w-3.5 text-danger" />
+              <p className="text-xs font-bold text-ink-muted flex items-center gap-1">
+                <Droplet className="h-3.5 w-3.5 text-danger shrink-0" />
                 BLOOD GROUP
               </p>
               <p className="text-xl font-extrabold text-danger mt-0.5">
@@ -197,11 +197,11 @@ export function SosBroadcastModal({
               </p>
             </div>
             <div className="rounded-xl bg-surface border border-border-soft p-3">
-              <p className="text-[11px] font-bold text-ink-muted flex items-center gap-1">
-                <AlertTriangle className="h-3.5 w-3.5 text-accent" />
+              <p className="text-xs font-bold text-ink-muted flex items-center gap-1">
+                <AlertTriangle className="h-3.5 w-3.5 text-accent shrink-0" />
                 ALLERGIES
               </p>
-              <p className="text-xs sm:text-sm font-bold text-ink mt-1">
+              <p className="text-xs sm:text-sm font-bold text-ink mt-1 break-words">
                 {state.medicalProfile.allergies.join(", ") || "None"}
               </p>
             </div>
@@ -209,12 +209,12 @@ export function SosBroadcastModal({
 
           <div className="pt-2 border-t border-border-soft space-y-1.5">
             <p className="text-xs font-bold text-ink-muted flex items-center gap-1.5">
-              <Pill className="h-3.5 w-3.5 text-brand" />
+              <Pill className="h-3.5 w-3.5 text-brand shrink-0" />
               ACTIVE MEDICATIONS BROADCASTED
             </p>
             <ul className="space-y-1 text-xs sm:text-sm text-ink">
               {state.medications.map((m) => (
-                <li key={m.id} className="font-medium">
+                <li key={m.id} className="font-medium break-words">
                   • <strong>{m.label}</strong> ({m.genericName}) — {m.dosage}
                 </li>
               ))}
@@ -222,7 +222,7 @@ export function SosBroadcastModal({
           </div>
         </div>
 
-        <p className="text-xs text-ink-muted flex items-start gap-2">
+        <p className="text-xs sm:text-sm text-ink-muted flex items-start gap-2">
           <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
           <span>
             Broadcasts to your Family Dashboard immediately. Tap 999 or your

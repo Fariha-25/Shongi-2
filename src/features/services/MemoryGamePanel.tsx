@@ -100,9 +100,9 @@ export function MemoryGamePanel() {
   }
 
   return (
-    <section className="shongi-card rounded-[1.75rem] p-5 sm:p-6 space-y-5">
+    <section className="shongi-card rounded-[1.75rem] p-4 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <h2 className="font-serif text-2xl font-semibold text-ink">
             Memory Pairs
           </h2>
@@ -111,12 +111,12 @@ export function MemoryGamePanel() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <select
             aria-label="Number of pairs"
             value={pairCount}
             onChange={(e) => startNewGame(Number(e.target.value))}
-            className="min-h-11 rounded-full bg-canvas border border-border-soft px-4 text-sm font-semibold text-ink"
+            className="min-h-12 rounded-full bg-canvas border border-border-soft px-4 text-sm font-semibold text-ink"
           >
             <option value={3}>3 pairs (Easy)</option>
             <option value={4}>4 pairs (Classic)</option>
@@ -125,21 +125,21 @@ export function MemoryGamePanel() {
           <button
             type="button"
             onClick={() => startNewGame(pairCount)}
-            className="min-h-11 px-4 rounded-full bg-sage-soft text-brand text-sm font-semibold flex items-center gap-1.5 hover:bg-brand hover:text-white transition-colors cursor-pointer"
+            className="min-h-12 px-4 rounded-full bg-sage-soft text-mint-ink text-sm font-semibold flex items-center gap-1.5 hover:bg-brand hover:text-white transition-colors cursor-pointer"
           >
-            <RotateCcw className="h-4 w-4" />
+            <RotateCcw className="h-4 w-4 shrink-0" />
             <span>New game</span>
           </button>
         </div>
       </div>
 
       <div
-        className={`grid gap-3 ${
+        className={`grid gap-2.5 sm:gap-3 ${
           pairCount === 3
-            ? "grid-cols-3"
+            ? "grid-cols-2 min-[380px]:grid-cols-3"
             : pairCount === 4
               ? "grid-cols-2 sm:grid-cols-4"
-              : "grid-cols-3 sm:grid-cols-4"
+              : "grid-cols-2 min-[380px]:grid-cols-3 sm:grid-cols-4"
         }`}
       >
         {cards.map((card, index) => {
@@ -189,7 +189,7 @@ export function MemoryGamePanel() {
           <button
             type="button"
             onClick={coverMismatch}
-            className="min-h-11 px-5 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-hover cursor-pointer"
+            className="min-h-12 px-5 rounded-full bg-brand text-white text-sm font-semibold hover:bg-brand-hover cursor-pointer"
           >
             Cover cards
           </button>

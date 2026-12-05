@@ -19,9 +19,15 @@ function normalizeTab(value: string | null): ServiceTab {
 
 export function ServicesView() {
   const searchParams = useSearchParams();
-  const [selectedTab, setSelectedTab] = useState<ServiceTab>(() =>
-    normalizeTab(searchParams.get("tab"))
-  );
+  const tabParam = searchParams.get("tab");
+  const paramTab = normalizeTab(tabParam);
+  const [override, setOverride] = useState<{
+    forParam: string | null;
+    tab: ServiceTab;
+  } | null>(null);
+
+  const selectedTab =
+    override && override.forParam === tabParam ? override.tab : paramTab;
 
   const { state } = useShongi();
   const isBn = state.profile.language === "bn";
@@ -33,7 +39,7 @@ export function ServicesView() {
 
   return (
     <AppShell>
-      <div className="space-y-6">
+      <div className="space-y-5 sm:space-y-6">
         <div
           role="tablist"
           aria-label="Talk and Games"
@@ -47,8 +53,8 @@ export function ServicesView() {
                 role="tab"
                 type="button"
                 aria-selected={active}
-                onClick={() => setSelectedTab(id)}
-                className={`min-h-14 rounded-full px-5 text-lg font-extrabold flex items-center justify-center gap-2.5 transition-all cursor-pointer ${
+                onClick={() => setOverride({ forParam: tabParam, tab: id })}
+                className={`min-h-13 sm:min-h-14 rounded-full px-4 sm:px-5 text-base sm:text-lg font-extrabold flex items-center justify-center gap-2 transition-all cursor-pointer ${
                   active
                     ? "elder-gradient text-white shadow-md"
                     : "bg-surface border border-border-soft text-ink hover:bg-sky-soft"

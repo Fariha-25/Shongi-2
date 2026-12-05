@@ -69,13 +69,14 @@ export function DailyCheckInModal({
       title={isBn ? "আজ আপনার কেমন লাগছে?" : "How are you feeling today?"}
     >
       <form onSubmit={handleSubmit} className="space-y-5">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 min-[340px]:grid-cols-2 gap-3">
           {MOODS.map((m) => {
             const active = selected === m.id;
             return (
               <button
                 key={m.id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => setSelected(m.id)}
                 className={`min-h-24 rounded-2xl border-2 p-4 flex flex-col items-center justify-center gap-2 transition-all cursor-pointer ${
                   m.tone
@@ -88,7 +89,7 @@ export function DailyCheckInModal({
                 <span className="text-3xl" aria-hidden="true">
                   {m.emoji}
                 </span>
-                <span className="text-sm font-semibold text-ink">
+                <span className="text-sm sm:text-base font-semibold text-ink text-center leading-snug">
                   {isBn ? m.bn : m.en}
                 </span>
               </button>

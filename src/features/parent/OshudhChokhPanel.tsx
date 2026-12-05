@@ -162,17 +162,17 @@ export function OshudhChokhPanel() {
   return (
     <section
       aria-labelledby="oshudh-chokh-heading"
-      className="shongi-card rounded-[2rem] p-5 sm:p-6 space-y-5"
+      className="shongi-card rounded-[1.75rem] sm:rounded-[2rem] p-4 sm:p-6 space-y-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           <span className="h-12 w-12 rounded-2xl bg-sky-soft text-[#3B6488] flex items-center justify-center shrink-0">
             <ScanEye className="h-6 w-6" />
           </span>
-          <div>
+          <div className="min-w-0">
             <h2
               id="oshudh-chokh-heading"
-              className="font-serif text-2xl font-semibold text-ink"
+              className="font-serif text-[clamp(1.25rem,5vw,1.6rem)] font-semibold text-ink leading-tight break-words"
             >
               ওষুধ-চোখ · Oshudh-Chokh
             </h2>
@@ -189,9 +189,9 @@ export function OshudhChokhPanel() {
           type="button"
           onClick={() => void openCamera()}
           disabled={scanning}
-          className="min-h-16 rounded-2xl bg-brand text-white font-bold text-base px-5 flex items-center justify-center gap-3 hover:bg-brand-hover transition-colors cursor-pointer shadow-sm"
+          className="min-h-16 rounded-2xl bg-brand text-white font-bold text-base px-4 py-3 flex items-center justify-center gap-3 text-center leading-snug hover:bg-brand-hover transition-colors cursor-pointer shadow-sm"
         >
-          <Camera className="h-6 w-6" />
+          <Camera className="h-6 w-6 shrink-0" />
           <span>ক্যামেরা দিয়ে ওষুধ দেখুন (Scan Strip)</span>
         </button>
 
@@ -199,9 +199,9 @@ export function OshudhChokhPanel() {
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={scanning}
-          className="min-h-16 rounded-2xl bg-canvas border border-border-soft text-ink font-bold text-base px-5 flex items-center justify-center gap-3 hover:bg-peach-soft transition-colors cursor-pointer"
+          className="min-h-16 rounded-2xl bg-canvas border border-border-soft text-ink font-bold text-base px-4 py-3 flex items-center justify-center gap-3 text-center leading-snug hover:bg-peach-soft transition-colors cursor-pointer"
         >
-          <Upload className="h-5 w-5 text-brand" />
+          <Upload className="h-5 w-5 text-brand shrink-0" />
           <span>ছবি আপলোড করুন (Upload Photo)</span>
         </button>
         <input
@@ -224,11 +224,11 @@ export function OshudhChokhPanel() {
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 border-4 border-dashed border-white/60 m-6 rounded-2xl pointer-events-none" />
-          <div className="absolute bottom-4 inset-x-4 flex items-center justify-center gap-3">
+          <div className="absolute bottom-4 inset-x-4 flex flex-wrap items-center justify-center gap-2.5">
             <button
               type="button"
               onClick={captureFromCamera}
-              className="min-h-13 px-6 rounded-full bg-brand text-white font-bold text-base shadow-lg cursor-pointer"
+              className="min-h-13 px-5 sm:px-6 rounded-full bg-brand text-white font-bold text-sm sm:text-base shadow-lg cursor-pointer"
             >
               📸 ছবি তুলুন ও পড়ুন
             </button>
@@ -249,7 +249,7 @@ export function OshudhChokhPanel() {
         <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">
           Quick Test — Scan a Bangladesh Medicine Strip
         </p>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div className="grid grid-cols-1 min-[340px]:grid-cols-2 sm:grid-cols-4 gap-2.5">
           {DEMO_STRIPS.map((strip) => (
             <button
               key={strip.id}
@@ -259,10 +259,10 @@ export function OshudhChokhPanel() {
                 setPreviewUrl(null);
                 void runScan({ sampleId: strip.id });
               }}
-              className={`min-h-14 rounded-2xl border p-2.5 text-left transition-transform hover:scale-[1.01] cursor-pointer ${strip.tone}`}
+              className={`min-h-16 rounded-2xl border p-3 text-left transition-transform hover:scale-[1.01] cursor-pointer ${strip.tone}`}
             >
               <p className="text-sm font-bold leading-tight">{strip.label}</p>
-              <p className="text-[11px] font-semibold opacity-90 mt-0.5">
+              <p className="text-xs font-semibold opacity-90 mt-0.5">
                 {strip.badge}
               </p>
             </button>
@@ -312,9 +312,9 @@ export function OshudhChokhPanel() {
           )}
 
           {/* Readable Medicine Info Card */}
-          <div className="rounded-3xl bg-canvas border border-border-soft p-5 space-y-4">
+          <div className="rounded-3xl bg-canvas border border-border-soft p-4 sm:p-5 space-y-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 min-w-0">
                 {previewUrl && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -323,11 +323,11 @@ export function OshudhChokhPanel() {
                     className="h-16 w-16 rounded-2xl object-cover border border-border-soft shrink-0"
                   />
                 )}
-                <div>
-                  <h3 className="font-serif text-2xl font-semibold text-ink">
+                <div className="min-w-0">
+                  <h3 className="font-serif text-xl sm:text-2xl font-semibold text-ink break-words">
                     {result.brandName}
                   </h3>
-                  <p className="text-sm font-bold text-brand">
+                  <p className="text-sm font-bold text-brand-ink break-words">
                     Generic: {result.genericName}
                     {result.strength ? ` · ${result.strength}` : ""}
                   </p>
@@ -344,9 +344,9 @@ export function OshudhChokhPanel() {
                       : result.spokenSummaryBn
                   )
                 }
-                className="min-h-11 px-4 rounded-full bg-brand text-white text-sm font-bold inline-flex items-center gap-2 hover:bg-brand-hover cursor-pointer"
+                className="min-h-12 px-4 rounded-full bg-brand text-white text-sm font-bold inline-flex items-center gap-2 hover:bg-brand-hover cursor-pointer shrink-0"
               >
-                <Volume2 className="h-4 w-4" />
+                <Volume2 className="h-4 w-4 shrink-0" />
                 <span>বাংলায় শুনুন</span>
               </button>
             </div>

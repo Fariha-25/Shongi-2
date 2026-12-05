@@ -68,7 +68,7 @@ export function CalorieArc({
     <div className="relative flex flex-col items-center justify-center pt-1 pb-2">
       <svg
         viewBox="0 0 320 178"
-        className="w-full max-w-[296px] h-auto overflow-visible"
+        className="w-full max-w-[260px] sm:max-w-[296px] h-auto overflow-visible"
         role="img"
         aria-label={ariaLabel}
       >
@@ -101,16 +101,16 @@ export function CalorieArc({
       </svg>
 
       {/* Center Readout nestled cleanly inside the arch */}
-      <div className="absolute bottom-2 inset-x-0 flex flex-col items-center text-center pointer-events-none">
+      <div className="absolute bottom-2 inset-x-0 flex flex-col items-center text-center pointer-events-none px-4">
         <Utensils
-          className="h-4.5 w-4.5 text-brand mb-1"
+          className="h-4.5 w-4.5 text-brand-ink mb-1"
           aria-hidden="true"
         />
         <span className="text-xs font-medium text-ink-muted">{dateLabel}</span>
-        <span className="text-[1.85rem] sm:text-[2rem] font-extrabold text-ink tracking-tight leading-none mt-1">
+        <span className="text-[clamp(1.3rem,5.8vw,2rem)] font-extrabold text-ink tracking-tight leading-none mt-1">
           {valueLabel}
         </span>
-        <span className="text-xs sm:text-sm font-semibold text-brand mt-1.5">
+        <span className="text-xs sm:text-sm font-semibold text-brand-ink mt-1.5">
           {subLabel}
         </span>
       </div>

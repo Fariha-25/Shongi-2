@@ -130,24 +130,28 @@ export function BanglaGamesPanel() {
 
     return (
       <section className="space-y-4">
-        <h2 className="text-2xl font-extrabold text-ink">খেলা · Brain Games</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <h2 className="text-[clamp(1.35rem,5.5vw,1.65rem)] font-extrabold text-ink">
+          খেলা · Brain Games
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
           {cards.map(({ id, bn, en, Icon, bg }) => (
             <button
               key={id}
               type="button"
               onClick={() => start(id)}
-              className="shongi-card rounded-[2rem] p-5 flex items-center justify-between gap-4 text-left hover:border-brand/50 transition-all cursor-pointer"
+              className="shongi-card rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-5 flex items-center justify-between gap-3 text-left hover:border-brand/50 transition-all cursor-pointer min-w-0"
             >
-              <div className="flex items-center gap-3.5">
+              <div className="flex items-center gap-3.5 min-w-0">
                 <span
-                  className={`h-14 w-14 rounded-2xl ${bg} text-white flex items-center justify-center shrink-0 shadow-xs`}
+                  className={`h-13 w-13 sm:h-14 sm:w-14 rounded-2xl ${bg} text-white flex items-center justify-center shrink-0 shadow-xs`}
                 >
-                  <Icon className="h-7 w-7" />
+                  <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
                 </span>
-                <div>
-                  <p className="text-lg font-extrabold text-ink">{bn}</p>
-                  <p className="text-sm font-semibold text-ink-secondary">
+                <div className="min-w-0">
+                  <p className="text-lg font-extrabold text-ink leading-snug break-words">
+                    {bn}
+                  </p>
+                  <p className="text-sm font-semibold text-ink-secondary break-words">
                     {en}
                   </p>
                 </div>
@@ -185,8 +189,8 @@ export function BanglaGamesPanel() {
       : undefined;
 
   return (
-    <section className="shongi-card rounded-[2.25rem] p-6 space-y-5 max-w-xl mx-auto text-center">
-      <h2 className="text-2xl font-extrabold text-ink">
+    <section className="shongi-card rounded-[1.75rem] sm:rounded-[2.25rem] p-4 sm:p-6 space-y-5 max-w-xl mx-auto text-center">
+      <h2 className="text-[clamp(1.25rem,5vw,1.6rem)] font-extrabold text-ink leading-snug">
         {kind === "memory" ? "বাজারের তালিকা" : QUIZZES[kind].title}
       </h2>
 
@@ -245,7 +249,7 @@ export function BanglaGamesPanel() {
         <div className="space-y-5">
           {quizQuestion ? (
             <>
-              <p className="text-2xl font-extrabold text-ink leading-snug">
+              <p className="text-[clamp(1.2rem,5vw,1.5rem)] font-extrabold text-ink leading-snug break-words">
                 {quizQuestion[0]}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -275,13 +279,13 @@ export function BanglaGamesPanel() {
         </p>
       )}
 
-      <div className="flex justify-center gap-3 pt-2">
+      <div className="flex flex-wrap justify-center gap-3 pt-2">
         <button
           type="button"
           onClick={() => start(kind)}
           className="min-h-12 px-5 rounded-full bg-canvas border border-border-soft text-base font-bold text-ink inline-flex items-center gap-1.5 cursor-pointer"
         >
-          <RotateCcw className="h-4 w-4" />
+          <RotateCcw className="h-4 w-4 shrink-0" />
           <span>আবার</span>
         </button>
         <button
@@ -289,7 +293,7 @@ export function BanglaGamesPanel() {
           onClick={() => setKind(null)}
           className="min-h-12 px-5 rounded-full bg-canvas border border-border-soft text-base font-bold text-ink inline-flex items-center gap-1.5 cursor-pointer"
         >
-          <ArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-4 w-4 shrink-0" />
           <span>সব খেলা</span>
         </button>
       </div>

@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useId } from "react";
 
 export function BrandLogo({ className = "h-9 w-9" }: { className?: string }) {
+  const gradId = useId();
   return (
     <svg
       viewBox="0 0 48 48"
@@ -11,12 +12,12 @@ export function BrandLogo({ className = "h-9 w-9" }: { className?: string }) {
       className={className}
     >
       <defs>
-        <linearGradient id="shongiGrad" x1="4" y1="6" x2="44" y2="42" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradId} x1="4" y1="6" x2="44" y2="42" gradientUnits="userSpaceOnUse">
           <stop stopColor="#4D9CF0" />
           <stop offset="1" stopColor="#45CBB0" />
         </linearGradient>
       </defs>
-      <circle cx="24" cy="24" r="22" fill="url(#shongiGrad)" />
+      <circle cx="24" cy="24" r="22" fill={`url(#${gradId})`} />
       <path
         d="M24 35C24 35 13 28.2 13 20.2C13 16.2 16.2 13.5 20 13.5C22 13.5 23.2 14.6 24 16C24.8 14.6 26 13.5 28 13.5C31.8 13.5 35 16.2 35 20.2C35 28.2 24 35 24 35Z"
         fill="#FFFFFF"
@@ -35,6 +36,9 @@ export function WelcomeCareEmblem({
 }: {
   className?: string;
 }) {
+  const baseId = useId();
+  const leftId = `${baseId}-left`;
+  const rightId = `${baseId}-right`;
   return (
     <svg
       viewBox="0 0 80 76"
@@ -44,7 +48,7 @@ export function WelcomeCareEmblem({
     >
       <defs>
         <linearGradient
-          id="careLeftGrad"
+          id={leftId}
           x1="8"
           y1="12"
           x2="42"
@@ -55,7 +59,7 @@ export function WelcomeCareEmblem({
           <stop offset="1" stopColor="#56B5EB" />
         </linearGradient>
         <linearGradient
-          id="careRightGrad"
+          id={rightId}
           x1="38"
           y1="10"
           x2="72"
@@ -67,20 +71,20 @@ export function WelcomeCareEmblem({
         </linearGradient>
       </defs>
       {/* Left elder/mother silhouette (sky blue) forming left side of heart */}
-      <circle cx="27.5" cy="18.5" r="7.2" fill="url(#careLeftGrad)" />
+      <circle cx="27.5" cy="18.5" r="7.2" fill={`url(#${leftId})`} />
       <path
         d="M21.5 14C19.5 13 17.6 14.2 17.8 16.2C18 17.8 19.6 18.6 21 18"
-        fill="url(#careLeftGrad)"
+        fill={`url(#${leftId})`}
       />
       <path
         d="M11 35.5C11 26.8 17.5 22.8 24.5 24.8C30 26.4 33.8 31.6 38.2 38.6C39.2 40.2 38.2 42.3 36.4 42.3C33.4 42.3 30.8 40.3 28.4 38.5C24.5 35.6 21.6 36.8 21.6 41.2C21.6 48.2 28.4 55.6 38.8 63.2C39.5 63.7 39.2 64.9 38.3 64.9C24.4 61.5 11 49.4 11 35.5Z"
-        fill="url(#careLeftGrad)"
+        fill={`url(#${leftId})`}
       />
       {/* Right younger son/caregiver silhouette (mint teal) forming right side of heart */}
-      <circle cx="52.5" cy="17.5" r="7.6" fill="url(#careRightGrad)" />
+      <circle cx="52.5" cy="17.5" r="7.6" fill={`url(#${rightId})`} />
       <path
         d="M69 35.5C69 26.2 62.2 22.4 55.2 24.6C49.5 26.4 45.6 31.8 41.2 39.2C40.2 40.9 41.3 43 43.2 43C46.4 43 49.2 40.8 51.6 39C55.4 36.2 58.2 37.4 58.2 41.6C58.2 48.4 51.6 55.6 41.2 63.2C40.5 63.7 40.8 64.9 41.7 64.9C55.6 61.5 69 49.4 69 35.5Z"
-        fill="url(#careRightGrad)"
+        fill={`url(#${rightId})`}
       />
     </svg>
   );

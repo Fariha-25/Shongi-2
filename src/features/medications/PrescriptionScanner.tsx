@@ -242,22 +242,22 @@ export function PrescriptionScanner({ compact = false }: { compact?: boolean }) 
       aria-labelledby="prescription-scanner-heading"
       className={`${
         compact ? "shongi-peach-card" : "shongi-card"
-      } rounded-[2rem] p-5 sm:p-6 space-y-5`}
+      } rounded-[1.75rem] sm:rounded-[2rem] p-4 sm:p-6 space-y-5`}
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
+        <div className="flex items-start gap-3 min-w-0">
           <span className="h-12 w-12 rounded-2xl bg-surface text-brand flex items-center justify-center shadow-xs shrink-0">
             <ScanLine className="h-6 w-6" />
           </span>
-          <div>
+          <div className="min-w-0">
             <h2
               id="prescription-scanner-heading"
-              className="font-serif text-2xl font-semibold text-ink"
+              className="font-serif text-[clamp(1.2rem,5vw,1.6rem)] font-semibold text-ink leading-snug break-words"
             >
               প্রেসক্রিপশন স্ক্যানার · Prescription Scanner
             </h2>
-            <p className="text-sm text-ink-secondary">
+            <p className="text-sm text-ink-secondary mt-0.5">
               Open camera, press Capture — extracts medicines, reads aloud in
               Bangla, and adds to your schedule.
             </p>
@@ -271,18 +271,18 @@ export function PrescriptionScanner({ compact = false }: { compact?: boolean }) 
           <button
             type="button"
             onClick={() => void handleOpenCamera()}
-            className="w-full min-h-16 rounded-2xl bg-brand hover:bg-brand-hover text-white font-bold text-lg px-6 flex items-center justify-center gap-3 shadow-md transition-colors cursor-pointer"
+            className="w-full min-h-16 rounded-2xl bg-brand hover:bg-brand-hover text-white font-bold text-base sm:text-lg px-4 sm:px-6 py-3.5 flex items-center justify-center gap-3 text-center leading-snug shadow-md transition-colors cursor-pointer"
           >
-            <Camera className="h-6 w-6" />
+            <Camera className="h-6 w-6 shrink-0" />
             <span>ক্যামেরা খুলুন · Open Camera to Scan</span>
           </button>
 
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="w-full min-h-12 rounded-2xl bg-surface border border-border-soft text-ink font-semibold text-sm px-4 flex items-center justify-center gap-2 hover:bg-canvas transition-colors cursor-pointer"
+            className="w-full min-h-13 rounded-2xl bg-surface border border-border-soft text-ink font-semibold text-sm sm:text-base px-4 flex items-center justify-center gap-2 hover:bg-canvas transition-colors cursor-pointer"
           >
-            <Upload className="h-4 w-4 text-brand" />
+            <Upload className="h-4 w-4 text-brand shrink-0" />
             <span>Or upload a prescription photo</span>
           </button>
           <input
@@ -298,7 +298,7 @@ export function PrescriptionScanner({ compact = false }: { compact?: boolean }) 
 
       {/* Active Camera Viewfinder (Live OR Simulated Fallback) */}
       {cameraMode !== "closed" && (
-        <div className="relative rounded-3xl overflow-hidden bg-[#1D2420] aspect-[4/3] max-h-96 w-full flex items-center justify-center">
+        <div className="relative rounded-3xl overflow-hidden bg-[#1D2420] aspect-[3/4] sm:aspect-[4/3] max-h-[420px] w-full flex items-center justify-center">
           {cameraMode === "live" ? (
             <video
               ref={videoRef}
@@ -308,34 +308,34 @@ export function PrescriptionScanner({ compact = false }: { compact?: boolean }) 
             />
           ) : (
             /* Clean simulated prescription paper inside camera viewfinder when webcam is absent */
-            <div className="w-[78%] max-w-sm rounded-2xl bg-[#FFFDF8] p-5 text-ink shadow-xl space-y-2.5 border border-[#E6DACB]">
+            <div className="w-[82%] max-w-sm rounded-2xl bg-[#FFFDF8] p-4 sm:p-5 text-ink shadow-xl space-y-2.5 border border-[#E6DACB]">
               <div className="flex items-center justify-between border-b border-border-soft pb-2">
                 <div>
-                  <p className="font-serif font-bold text-sm text-brand">
+                  <p className="font-serif font-bold text-sm text-brand-ink">
                     Rx · City Health Clinic
                   </p>
-                  <p className="text-[11px] text-ink-muted">
+                  <p className="text-xs text-ink-muted">
                     Dr. Farhana Kabir · Medicine
                   </p>
                 </div>
-                <FileText className="h-5 w-5 text-brand" />
+                <FileText className="h-5 w-5 text-brand shrink-0" />
               </div>
               <div className="space-y-1.5 text-xs font-medium">
                 <p>1. Cap. Sergel 20mg — 1+0+0 (Before breakfast)</p>
                 <p>2. Tab. Comet 500mg — 0+0+1 (After dinner)</p>
               </div>
-              <p className="text-[10px] text-ink-muted pt-1">
+              <p className="text-xs text-ink-muted pt-1">
                 Simulated camera preview — tap Capture below
               </p>
             </div>
           )}
 
           {/* Scanning Guide Corners */}
-          <div className="pointer-events-none absolute inset-5 border-2 border-dashed border-white/75 rounded-2xl" />
+          <div className="pointer-events-none absolute inset-4 sm:inset-5 border-2 border-dashed border-white/75 rounded-2xl" />
 
           {/* Top Badge & Close */}
-          <div className="absolute top-3 inset-x-4 flex items-center justify-between">
-            <span className="px-3 py-1 rounded-full bg-black/55 text-white text-xs font-semibold backdrop-blur-sm">
+          <div className="absolute top-3 inset-x-3 sm:inset-x-4 flex items-center justify-between gap-2">
+            <span className="px-3 py-1 rounded-full bg-black/55 text-white text-xs font-semibold backdrop-blur-sm truncate">
               {cameraMode === "live"
                 ? "Live Camera · Align Prescription"
                 : "Demo Camera Viewfinder"}
@@ -344,20 +344,20 @@ export function PrescriptionScanner({ compact = false }: { compact?: boolean }) 
               type="button"
               onClick={stopCameraStream}
               aria-label="Close camera"
-              className="min-h-10 min-w-10 rounded-full bg-surface text-ink flex items-center justify-center shadow-md cursor-pointer"
+              className="min-h-12 min-w-12 rounded-full bg-surface text-ink flex items-center justify-center shadow-md cursor-pointer shrink-0"
             >
               <X className="h-5 w-5" />
             </button>
           </div>
 
           {/* Big Accessible Capture Shutter Button */}
-          <div className="absolute bottom-4 inset-x-4 flex justify-center">
+          <div className="absolute bottom-4 inset-x-3 sm:inset-x-4 flex justify-center">
             <button
               type="button"
               onClick={handleCaptureClick}
-              className="min-h-14 px-8 rounded-full bg-brand hover:bg-brand-hover text-white font-extrabold text-base flex items-center gap-2.5 shadow-xl ring-4 ring-white/90 transition-transform active:scale-95 cursor-pointer"
+              className="min-h-14 px-5 sm:px-8 max-w-full rounded-full bg-brand hover:bg-brand-hover text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-xl ring-4 ring-white/90 transition-transform active:scale-95 cursor-pointer"
             >
-              <Camera className="h-5 w-5" />
+              <Camera className="h-5 w-5 shrink-0" />
               <span>📸 Capture & Read Aloud</span>
             </button>
           </div>
@@ -402,7 +402,7 @@ export function PrescriptionScanner({ compact = false }: { compact?: boolean }) 
                     stopBanglaSpeech();
                     setSpeaking(false);
                   }}
-                  className="min-h-10 px-4 rounded-full bg-danger text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-12 px-4 rounded-full bg-danger text-white text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Square className="h-3.5 w-3.5 fill-current" />
                   <span>থামান (Stop)</span>
@@ -411,7 +411,7 @@ export function PrescriptionScanner({ compact = false }: { compact?: boolean }) 
                 <button
                   type="button"
                   onClick={() => speakPrescription(extracted.spokenSummaryBn)}
-                  className="min-h-10 px-4 rounded-full bg-brand text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-brand-hover cursor-pointer"
+                  className="min-h-12 px-4 rounded-full bg-brand text-white text-sm font-bold inline-flex items-center gap-1.5 hover:bg-brand-hover cursor-pointer"
                 >
                   <Volume2 className="h-4 w-4" />
                   <span>আবার শুনুন (Read Aloud)</span>
@@ -421,9 +421,9 @@ export function PrescriptionScanner({ compact = false }: { compact?: boolean }) 
           </div>
 
           {/* Prescription Summary Card */}
-          <div className="rounded-3xl bg-surface border border-border-soft p-5 space-y-4">
-            <div className="flex items-start justify-between gap-3 border-b border-border-soft pb-3">
-              <div className="flex items-center gap-3">
+          <div className="rounded-3xl bg-surface border border-border-soft p-4 sm:p-5 space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border-soft pb-3">
+              <div className="flex items-center gap-3 min-w-0">
                 {capturedImage && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -432,11 +432,11 @@ export function PrescriptionScanner({ compact = false }: { compact?: boolean }) 
                     className="h-14 w-14 rounded-xl object-cover border border-border-soft shrink-0"
                   />
                 )}
-                <div>
-                  <p className="font-bold text-base text-ink">
+                <div className="min-w-0">
+                  <p className="font-bold text-base text-ink break-words">
                     {extracted.doctorName}
                   </p>
-                  <p className="text-xs text-ink-secondary">
+                  <p className="text-xs sm:text-sm text-ink-secondary">
                     {extracted.clinic} · {extracted.dateLabel}
                   </p>
                 </div>
@@ -444,9 +444,9 @@ export function PrescriptionScanner({ compact = false }: { compact?: boolean }) 
               <button
                 type="button"
                 onClick={resetScanner}
-                className="min-h-10 px-3 rounded-full bg-canvas border border-border-soft text-xs font-semibold text-ink inline-flex items-center gap-1.5 hover:bg-peach-soft cursor-pointer"
+                className="min-h-12 px-4 rounded-full bg-canvas border border-border-soft text-sm font-semibold text-ink inline-flex items-center gap-1.5 hover:bg-peach-soft cursor-pointer shrink-0"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-4 w-4" />
                 <span>Scan Again</span>
               </button>
             </div>
@@ -487,14 +487,14 @@ export function PrescriptionScanner({ compact = false }: { compact?: boolean }) 
             {/* Quick Links to View Added Dummy Data */}
             <div className="flex flex-wrap gap-2.5 pt-1">
               <Link
-                href="/health#medications"
-                className="min-h-11 px-5 rounded-full bg-brand text-white text-sm font-semibold inline-flex items-center justify-center hover:bg-brand-hover transition-colors"
+                href="/parent#medications"
+                className="min-h-12 px-5 rounded-full bg-brand text-white text-sm font-semibold inline-flex items-center justify-center hover:bg-brand-hover transition-colors"
               >
                 View in My Medications
               </Link>
               <Link
                 href="/parent"
-                className="min-h-11 px-5 rounded-full bg-peach text-ink text-sm font-semibold inline-flex items-center justify-center hover:brightness-95 transition-all"
+                className="min-h-12 px-5 rounded-full bg-peach text-ink text-sm font-semibold inline-flex items-center justify-center hover:brightness-95 transition-all"
               >
                 Open Parent Mode (Apon Kontho)
               </Link>
